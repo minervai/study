@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1a130e">
+<meta name="description" content="Xiaoming Zhang: designer at heart, architect by training, coder by habit. Most interested in people, technology, art, and what's for dinner.">
+<link rel="preload" as="image" href="room.webp" fetchpriority="high">
+<link rel="preload" as="image" href="outside.jpg">
+<link rel="preload" as="image" href="person.webp">
+<title>Xiaoming Zhang · Study</title>
+<style>
+/* VOICE: quiet, warm, a rainy evening at the desk.
+   IDEA: the room is the page; you are sitting in it while the rain keeps going.
+   PICTURE: the room painting, full bleed, with live rain on the glass, breathing lamp light, coffee steam and a monitor glow that follows the music.
+   COLOUR and TYPE: walnut, moss and lamp-cream taken from the painting; New York italic name, San Francisco body (Apple system fonts).
+   LAYOUT: name top-left over the window under a soft scrim; play, clock and links in one frosted card bottom-left on the desk. */
+:root{--serif:"New York", ui-serif, "Iowan Old Style", "Apple Garamond", Georgia, serif;--sans:-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Helvetica Neue", sans-serif;--mono:ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;color-scheme:dark;--bg:#1a130e;--ink:#f7efe3;--mute:#d9cbb6;--cream:#f4e6cc;--wood:#2a1d14}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow:hidden}
+canvas#scene{position:fixed;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .8s}
+canvas#scene.in{opacity:1}
+.scrim{position:fixed;inset:0;pointer-events:none;background:linear-gradient(160deg,#0d0a08cc 0%,#0d0a0855 26%,#0000 48%),linear-gradient(0deg,#0d0a08aa 0%,#0000 32%)}
+.ui{position:relative;z-index:1;height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(22px,4vw,52px) max(5vw,18px);pointer-events:none}
+.ui>*{pointer-events:auto}
+header{max-width:30rem;text-shadow:0 2px 20px #0d0a08}
+h1{font:italic 400 clamp(40px,6vw,64px)/1.02 var(--serif);margin:0 0 .3em;text-wrap:balance}
+.line{margin:0;color:var(--mute);font-size:17px;max-width:34em}
+@media(min-width:721px){.line span{display:block;white-space:nowrap}}
+.hint{margin:.6em 0 0;font-size:14px;color:#c9d7b0}
+.tip{position:fixed;z-index:2;pointer-events:none;background:#1a130ee6;color:var(--ink);font-size:13px;padding:6px 10px;border-radius:8px;border:1px solid #ffffff1f;opacity:0;transition:opacity .15s;white-space:nowrap}
+.tip.on{opacity:1}
+.foot{display:flex;justify-content:space-between;align-items:flex-end;gap:18px 28px;flex-wrap:wrap}
+.ui>.foot{pointer-events:none}.foot>*{pointer-events:auto}
+.card{display:flex;flex-direction:column;gap:10px;align-items:flex-start;background:#1a130ee0;border:1px solid #ffffff1f;border-radius:16px;padding:12px;max-width:100%}
+.deck{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+button{font:600 16px/1 var(--sans);color:var(--wood);background:var(--cream);border:0;border-radius:999px;min-height:46px;padding:0 22px 0 18px;display:inline-flex;align-items:center;gap:10px;cursor:pointer;box-shadow:0 6px 30px #ffd9a040;transition:transform .15s}
+button:hover{transform:translateY(-1px)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+button svg{width:16px;height:16px}
+.clock{font:600 15px var(--mono);padding:10px 4px;white-space:nowrap}
+.tag{font-size:13px;color:var(--mute)}
+nav.contact{display:flex;flex-wrap:wrap;gap:2px}
+nav.contact a{color:var(--ink);text-decoration:none;font-size:15px;padding:10px 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+nav.contact a:hover{background:#ffffff14}
+nav.contact a small{color:var(--mute);font-size:13px}
+noscript p{position:fixed;inset:auto 18px 18px;z-index:2;background:var(--wood);padding:12px 16px;border-radius:10px}
+button.ghost{background:#ffffff14;color:var(--ink);box-shadow:none;border:1px solid #ffffff26;padding:0 18px}
+button.ghost:hover{background:#ffffff22}
+.rack{position:relative;margin:10px 22px 0;padding:22px 14px 0;height:236px;display:flex;align-items:flex-end;gap:3px;background:radial-gradient(120% 90% at 50% 100%,#3a2a1e,#1a120c);border-radius:10px 10px 0 0;box-shadow:inset 0 10px 24px #0008}
+.rack::after{content:"";position:absolute;left:-8px;right:-8px;bottom:-14px;height:14px;background:linear-gradient(#7a5034,#4a2e1c);border-radius:2px;box-shadow:0 8px 18px #0009}
+.rack .gap{flex:none;width:10px}
+.sp{flex:none;position:relative;width:var(--w);height:var(--h);padding:10px 0;border:0;border-radius:3px 3px 1px 1px;cursor:pointer;color:var(--fg);background:linear-gradient(90deg,#ffffff30,#ffffff00 22%,#00000000 70%,#00000059),var(--c);writing-mode:vertical-rl;text-orientation:mixed;font:600 12px/1 var(--sans);letter-spacing:.02em;display:flex;align-items:center;justify-content:flex-start;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;transition:transform .25s cubic-bezier(.2,.8,.2,1);box-shadow:inset 0 -3px 0 #0003}
+.sp::before,.sp::after{content:"";position:absolute;left:0;right:0;height:2px;background:var(--fg);opacity:.5}
+.sp::before{top:7px}.sp::after{bottom:9px}
+.sp span{overflow:hidden;text-overflow:ellipsis;max-height:100%}
+.sp:hover{transform:translateY(-6px)}
+.sp[aria-pressed=true]{transform:translateY(-18px)}
+.sp:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.pick{display:grid;grid-template-columns:118px minmax(0,1fr);gap:18px;padding:34px 22px 12px;align-items:start}
+.cover{aspect-ratio:2/3;border-radius:3px 8px 8px 3px;background:var(--c);color:var(--fg);padding:12px 10px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 6px 0 0 #00000030,inset 7px 0 0 #ffffff20,0 12px 26px #000a;position:relative;overflow:hidden}
+.cover b{font:italic 400 19px/1.05 var(--serif);text-wrap:balance}
+.cover i{font:500 10px/1.2 var(--sans);font-style:normal;opacity:.85}
+.cover svg{width:70%;align-self:center;opacity:.9}
+.pick .grp{font-size:13px;color:#c9d7b0;margin:0 0 4px}
+.pick h3{font:600 19px/1.25 var(--sans);margin:0}
+.pick .au{color:var(--mute);font-size:14px;margin:2px 0 10px}
+.pick p.n{margin:0;font-size:15px;line-height:1.55;color:#eadfcd}
+.steps{display:flex;gap:8px;padding:6px 22px 24px}
+.steps button{min-height:44px;background:#ffffff12;color:var(--ink);box-shadow:none;padding:0 16px;font-size:14px}
+canvas.hot{cursor:pointer}
+/* ---------- one sheet for every section ---------- */
+.mode{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:13px;color:var(--mute);padding:2px 4px 0}
+.mode span{margin-right:6px}
+.mode button{min-height:32px;padding:0 12px;font:500 13px var(--sans);background:transparent;color:var(--mute);border:1px solid #ffffff22;box-shadow:none}
+.mode button[aria-checked=true]{background:var(--cream);color:var(--wood);border-color:var(--cream)}
+.sheet{position:fixed;inset:0;z-index:6;visibility:hidden;pointer-events:none}
+.sheet.vis{visibility:visible;pointer-events:auto}
+.sheet-in{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.sx{position:fixed;z-index:3;top:max(16px,env(safe-area-inset-top));right:16px;width:46px;height:46px;padding:0;justify-content:center;background:rgba(26,19,14,.8);color:var(--ink);border:1px solid #ffffff26;box-shadow:none}
+.sx svg{width:16px;height:16px}
+.paper{position:relative;max-width:1000px;margin:0 auto;background:#1d150f;min-height:100%;padding:clamp(36px,5vw,64px) clamp(22px,5vw,64px) 40px;border-radius:22px 22px 0 0;box-shadow:0 -30px 80px rgba(0,0,0,.55);font-size:17px;line-height:1.6}
+.p-head{margin:0 0 28px}
+.p-lbl{font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--moss,#c9d7b0);margin:44px 0 16px}
+.p-head .p-lbl{margin:0 0 14px}
+.paper h2{font:italic 400 clamp(46px,6vw,76px)/1 var(--serif);margin:0;letter-spacing:-.01em}
+.p-h{font:italic 400 clamp(28px,3.2vw,40px)/1.1 var(--serif);margin:56px 0 16px;text-wrap:balance}
+.p-lede{font:400 clamp(20px,2vw,24px)/1.45 var(--serif);color:#efe5d6;margin:0 0 28px;max-width:34em}
+.p-body{color:#e6dccb;max-width:40em;margin:0 0 24px}
+.p-note{font-size:14px;color:var(--mute);margin:0 0 18px}
+.p-quote{font:italic 400 clamp(22px,2.4vw,28px)/1.35 var(--serif);color:var(--cream);margin:0;max-width:30em;text-wrap:balance}
+.p-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:1px;background:#ffffff1c;border:1px solid #ffffff1c;border-radius:14px;overflow:hidden}
+.p-grid>div{background:#1d150f;padding:20px 18px 22px}
+.p-grid b{display:block;font:400 clamp(36px,4vw,50px)/1 var(--serif);color:var(--cream);margin:0 0 10px;white-space:nowrap}
+.p-grid.res b{color:#ffc98a}
+.p-grid span{font-size:14px;line-height:1.5;color:var(--mute);display:block}
+.p-bring{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 40px;margin:8px 0 8px;padding:28px 0;border-top:1px solid #ffffff1c;border-bottom:1px solid #ffffff1c}
+.p-bring h4{font:400 22px/1.25 var(--serif);color:var(--cream);margin:0 0 8px}
+.p-bring p{margin:0;color:#e6dccb;font-size:16px;line-height:1.6}
+@media(max-width:720px){.p-bring{grid-template-columns:minmax(0,1fr)}}
+.p-soon{padding:24px 0 40px;max-width:32em}.p-soon .p-lbl{color:#ffc98a;margin:0 0 14px}
+.p-chg{list-style:none;padding:0;margin:0;counter-reset:c}
+.p-chg li{counter-increment:c;display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 12px;padding:18px 0;border-top:1px solid #ffffff1c}
+.p-chg li::before{content:"0" counter(c);grid-row:span 2;font:500 12px var(--mono);color:#c9d7b0;padding-top:6px}
+.p-chg b{font:400 21px/1.3 var(--serif)}.p-chg span{color:var(--mute)}
+.p-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:10px}
+.p-cards div{background:#ffffff08;border:1px solid #ffffff1a;border-radius:14px;padding:18px}
+.p-cards b{display:block;font-weight:600;font-size:15px;margin:0 0 6px}.p-cards span{font-size:14px;color:var(--mute);line-height:1.5}
+.p-hands{border-left:2px solid #ffc98a;padding:2px 0 2px 18px;margin:32px 0 0;color:#e9dfcf;max-width:40em}
+.p-case{border-top:1px solid #ffffff1c}
+.p-case:last-of-type{border-bottom:1px solid #ffffff1c}
+.p-case summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:150px minmax(0,1fr) auto auto;gap:20px;align-items:center;padding:16px 0}
+.p-case summary::-webkit-details-marker{display:none}
+.p-case summary:focus-visible{outline:2px solid var(--cream);outline-offset:4px;border-radius:6px}
+.p-pic{aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:#2a1f17;display:block}
+.p-pic img{width:100%;height:100%;object-fit:cover;display:block}
+.p-ct{display:flex;flex-direction:column;gap:4px}
+.p-co{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#c9d7b0}
+.p-ct b{font:400 21px/1.25 var(--serif)}
+.p-role{font-size:14px;color:var(--dim,#9c8f7c)}
+.p-tag{font-size:12px;border:1px solid rgba(255,201,138,.45);color:#ffc98a;border-radius:99px;padding:4px 10px;white-space:nowrap}
+.p-chev{font:300 26px/1 var(--sans);color:var(--mute);width:24px;text-align:center;transition:transform .3s}
+.p-case[open] .p-chev{transform:rotate(45deg)}
+.p-cb{padding:4px 0 34px;color:#e6dccb}
+.p-cb>p{max-width:40em}
+.p-cb .p-lbl{margin:40px 0 14px}
+.p-cb .p-lbl:first-of-type{margin-top:6px}
+.p-big{display:block;width:100%;height:auto;border-radius:14px;margin:0 0 26px;box-shadow:0 18px 50px rgba(0,0,0,.45);background:#2a1f17}
+.p-case.feat{border-top:1px solid #ffffff33}
+.p-case.feat .p-ct b{font-size:24px}
+.p-case.feat .p-cb .p-grid{margin:0 0 8px}
+.p-cb p{margin:0 0 10px}
+.p-out{font:italic 400 19px/1.45 var(--serif);color:var(--cream)}
+.p-career{list-style:none;padding:0;margin:0}
+.p-career li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:2px 24px;padding:16px 0;border-top:1px solid #ffffff1c}
+.p-career b{font:400 22px/1.2 var(--serif)}
+.p-career .r{grid-column:1;font-size:13px;color:#c9d7b0}
+.p-career p{grid-column:2;grid-row:1/span 2;margin:0;color:var(--mute)}
+.p-three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:22px 30px}
+.p-three h4{font:400 21px/1.25 var(--serif);margin:0 0 8px}.p-three p{margin:0;color:var(--mute)}
+.p-trap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#ffffff1c;border:1px solid #ffffff1c;border-radius:14px;overflow:hidden}
+.p-trap div{background:#1d150f;padding:16px 18px}.p-trap b{display:block;font:400 38px/1 var(--serif);color:var(--cream)}.p-trap span{font-size:14px;color:var(--mute)}
+.p-quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:24px}
+.p-quotes figure{margin:0;padding-top:16px;border-top:1px solid #ffffff1c}
+.p-quotes blockquote{margin:0 0 10px;font:italic 400 18px/1.45 var(--serif);color:#efe5d6}
+.p-quotes figcaption{font-size:13px;color:var(--dim,#9c8f7c)}
+.p-awards{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.p-awards span{border:1px solid #ffffff22;border-radius:99px;padding:7px 13px;font-size:13px;color:var(--mute)}
+.p-mail{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.p-mail a{font:400 clamp(20px,2.4vw,26px) var(--serif);text-decoration:none;border-bottom:1px solid #f4e6cc66}
+.p-mail button,.p-pn button,.p-foot button{min-height:44px;font-size:14px}
+.p-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:64px;padding-top:20px;border-top:1px solid #ffffff1c;color:var(--dim,#9c8f7c);font-size:13px}
+.p-foot button{background:#ffffff12;color:var(--ink);box-shadow:none}
+.p-photo{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px}
+.p-photo img{max-width:100%;max-height:62svh;border-radius:14px;box-shadow:0 20px 50px #000a;display:block}
+.p-photo figcaption{display:flex;gap:12px;align-items:center;color:var(--mute);font-size:15px}
+.p-photo figcaption b{color:var(--ink);font-weight:600}
+.p-photo .dots{display:flex;gap:6px}.p-photo .dots i{width:6px;height:6px;border-radius:50%;background:#ffffff40}.p-photo .dots i.on{background:var(--cream)}
+.p-pn{display:flex;justify-content:center;gap:10px;margin-top:18px}
+.p-pn button{background:#ffffff12;color:var(--ink);box-shadow:none}
+.pane .rack{margin:10px 0 0}.pane .pick{padding:34px 0 12px}.pane .steps{padding:6px 0 0}
+.pane .recipe{padding:0}
+.ui{transition:opacity .35s}
+body.reading .ui{opacity:0;pointer-events:none}
+body.reading .ui>*{pointer-events:none}
+
+/* case studies: a large card that opens into the story */
+.p-case.feat{border:1px solid #ffffff22;border-radius:18px;overflow:hidden;background:#ffffff05}
+.p-case.feat:last-of-type{border-bottom:1px solid #ffffff22}
+.p-case.feat summary{display:block;padding:0}
+.p-hero{display:block;aspect-ratio:16/8.4;overflow:hidden;background:#111}
+.p-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.p-case.feat summary:hover .p-hero img{transform:scale(1.02)}
+.p-fr{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 26px}
+.p-case.feat .p-ct b{font-size:clamp(24px,2.6vw,32px)}
+.p-read{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--cream);white-space:nowrap}
+.p-opened{display:none}.p-case.feat[open] .p-closed{display:none}.p-case.feat[open] .p-opened{display:inline}
+.p-case.feat .p-cb{padding:6px 26px 34px}
+/* scope of work: every picture shown whole */
+.p-scope{display:flex;flex-direction:column;gap:56px;margin-top:8px}
+.p-item{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:start;padding-top:32px;border-top:1px solid #ffffff1c}
+.p-full{margin:0;display:flex;justify-content:center;background:#ffffff06;border-radius:14px;padding:12px}
+.p-full img{display:block;max-width:100%;max-height:min(620px,80svh);width:auto;height:auto;border-radius:8px;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.p-it .p-co{margin:0 0 10px}
+.p-it h4{font:400 clamp(22px,2.2vw,27px)/1.25 var(--serif);margin:0 0 6px;text-wrap:balance}
+.p-it .p-role{margin:0 0 12px}
+.p-it .p-tag{display:inline-block!important;margin:0 0 14px}
+.p-it p{color:#e6dccb;margin:0 0 10px;font-size:16px}
+.p-it .p-role{font-size:14px;color:var(--dim,#9c8f7c)}
+@media(max-width:820px){.p-item{grid-template-columns:minmax(0,1fr);gap:18px}.p-fr{flex-direction:column;align-items:flex-start;padding:18px}.p-case.feat .p-cb{padding:6px 18px 28px}}
+/* camera: the room moves in behind, the paper rises in front of it */
+body[data-mode=camera] .sheet-in{padding-top:36vh}
+body[data-mode=camera] .paper{transform:translateY(70px);opacity:0;transition:transform .65s cubic-bezier(.2,.8,.2,1) .28s,opacity .45s .28s}
+body[data-mode=camera] .sheet.open .paper{transform:none;opacity:1}
+body[data-mode=camera] .sheet.out .paper{transition-delay:0s;transition-duration:.35s}
+/* screen: the object's screen grows to fill the view */
+body[data-mode=screen] .sheet{background:#1d150f}
+body[data-mode=screen] .paper{box-shadow:none;border-radius:0;opacity:0;transition:opacity .35s}
+body[data-mode=screen] .sheet.open .paper{opacity:1;transition-delay:.4s}
+body[data-mode=screen] .sheet.out .paper{transition-delay:0s}
+/* fade: the room dims, the paper fades in */
+body[data-mode=fade] .sheet{background:rgba(18,13,10,.82);opacity:0;transition:opacity .55s}
+body[data-mode=fade] .sheet.open{opacity:1}
+body[data-mode=fade] .sheet-in{padding-top:6vh}
+@media(max-width:720px){
+  .p-case summary{grid-template-columns:96px minmax(0,1fr) auto;gap:14px}
+  .p-tag{display:none}
+  .p-cb{padding-left:0}
+  .p-career li{grid-template-columns:minmax(0,1fr)}.p-career p{grid-column:1;grid-row:auto}
+  .p-trap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body[data-mode=camera] .sheet-in{padding-top:30vh}
+  .paper{border-radius:18px 18px 0 0}
+}
+@media(prefers-reduced-motion:reduce){.paper,.sheet,body[data-mode] .paper{transition:none!important}}
+
+.rooms{display:flex;flex-direction:column;align-items:flex-start;gap:2px;--dim:rgba(247,239,227,.62);--faint:rgba(247,239,227,.38)}
+.rooms button{all:unset;cursor:pointer;position:relative;display:flex;align-items:baseline;gap:14px;padding:5px 0;color:var(--dim);text-shadow:0 1px 14px #0d0a08;transition:color .35s,transform .45s cubic-bezier(.2,.7,.2,1)}
+.rooms small{font:500 10px/1 var(--mono);letter-spacing:.1em;color:var(--faint);transition:color .35s}
+.rooms span{font:300 clamp(20px,1.8vw,27px)/1.1 var(--sans);letter-spacing:.01em}
+.rooms em{position:absolute;left:100%;margin-left:14px;white-space:nowrap;pointer-events:none;font:500 10px/1 var(--mono);font-style:normal;letter-spacing:.08em;color:transparent;transition:color .35s}
+.rooms button:hover,.rooms button.hot,.rooms button:focus-visible,.rooms button[aria-current=true]{color:#fff6ea;transform:translateX(8px)}
+.rooms button:hover small,.rooms button.hot small,.rooms button:focus-visible small,.rooms button[aria-current=true] small{color:var(--cream)}
+.rooms button:hover em,.rooms button.hot em,.rooms button:focus-visible em,.rooms button[aria-current=true] em{color:var(--dim)}
+.rooms button:hover span,.rooms button.hot span,.rooms button:focus-visible span{text-shadow:0 0 18px #ffd9a0aa,0 1px 14px #0d0a08}
+.rooms button:focus-visible{outline:none}
+.recipe{padding:4px 22px 28px}
+.arch .model{margin:8px 0 14px;background:radial-gradient(120% 100% at 50% 0%,#3a2a1e,#1a120c);border-radius:12px;padding:18px 10px 8px}.arch .model svg{width:100%;display:block}
+.recipe .body{margin:0;font-size:15px;line-height:1.55;color:#eadfcd}
+.recipe h3{font:italic 400 26px/1.1 var(--serif);margin:8px 0 4px}
+.recipe .meta{margin:0 0 14px;color:var(--mute);font-size:14px}
+.recipe h4{font:600 13px/1 var(--sans);color:#c9d7b0;margin:18px 0 8px}
+.recipe ul{list-style:none;margin:0;padding:0}
+.recipe li{font-size:15px;line-height:1.5}
+.recipe ul li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #ffffff12}
+.recipe ul b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.recipe ol{margin:0;padding-left:1.2em}.recipe ol li{padding:4px 0;color:#eadfcd}
+@media(max-width:720px){
+  .foot{flex-direction:column-reverse;align-items:stretch;gap:12px}
+  .rooms{flex-direction:row;gap:20px;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1 * max(5vw,18px));padding-right:max(5vw,18px)}
+  .rooms::-webkit-scrollbar{display:none}
+  .rooms button{flex:0 0 auto;min-height:44px;align-items:center}
+  .rooms small,.rooms em{display:none}
+  .rooms button:hover,.rooms button.hot,.rooms button[aria-current=true]{transform:none}
+  nav.contact a small{display:none}.tag{display:none}
+}
+@media(prefers-reduced-motion:reduce){.shelf{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="scrim"></div>
+<div class="ui">
+  <header>
+    <h1>Xiaoming Zhang</h1>
+    <p class="line"><span>Designer at heart, architect by training, coder by habit.</span> <span>Most interested in people, technology, art, and what's for dinner.</span></p>
+    <p class="hint">Hover the room, or pick a section below.</p>
+  </header>
+  <div class="foot">
+    <nav class="rooms" aria-label="Sections">
+      <button type="button" data-key="design"><small>01</small><span>Design</span><em>the monitor</em></button>
+      <button type="button" data-key="architecture"><small>02</small><span>Architecture</span><em>coming soon</em></button>
+      <button type="button" data-key="artwork"><small>03</small><span>Artwork</span><em>coming soon</em></button>
+      <button type="button" data-key="library"><small>04</small><span>Library</span><em>the books</em></button>
+      <button type="button" data-key="food"><small>05</small><span>Food</span><em>the cookies</em></button>
+      <button type="button" data-key="music"><small>06</small><span>Music</span><em>the headphones</em></button>
+      <button type="button" data-key="about"><small>07</small><span>About</span><em>the laptop</em></button>
+    </nav>
+    <div class="card">
+      <div class="deck">
+        <button id="play" type="button" aria-pressed="false">
+          <svg id="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
+          <span id="lbl">Play</span>
+        </button>
+        <span class="clock" id="clock">00:00</span>
+        <span class="tag">code music · rain · 74 bpm</span>
+      </div>
+      <nav class="contact" aria-label="Contact">
+        <a href="mailto:ming@xiaomingstudio.com">Email <small>ming@xiaomingstudio.com</small></a>
+        <a href="https://www.linkedin.com/">LinkedIn</a>
+      </nav>
+      <div class="mode" role="radiogroup" aria-label="Transition to try">
+        <span>Transition</span>
+        <button type="button" role="radio" data-m="camera">Camera</button><button type="button" role="radio" data-m="screen">Screen</button><button type="button" role="radio" data-m="fade">Fade</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle" aria-hidden="true">
+  <button class="sx" id="sheetX" type="button" aria-label="Back to the room"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  <div class="sheet-in" id="sheetIn">
+  <article class="paper">
+    <header class="p-head"><p class="p-lbl" id="shLbl"></p><h2 id="shTitle"></h2></header>
+
+    <div class="pane" data-pane="design" data-title="Design" data-lbl="01 · the monitor" hidden>
+      <p class="p-lede">Fifteen years of design, at companies big and small. Seven of them leading people, all of them hands-on. I like the early part best: finding what people actually need, and building it. Lately, with AI.</p>
+      <div class="p-bring">
+        <div><h4>Growth, at every size</h4><p>A founding team's first launch, a news app's growth team, and LinkedIn at the scale of hundreds of millions of members. The playbook stays the same: find where people drop off, and fix that moment.</p></div>
+        <div><h4>AI, built into how the team works</h4><p>AI changed how I work, not what I care about. Every designer on my team now ships a working prototype, and nine in ten designs meet real users before engineering starts.</p></div>
+        <div><h4>Systems that hold up</h4><p>I've led the design systems behind three products. The latest lives in code, so what designers decide is what ships.</p></div>
+        <div><h4>Hands-on leadership</h4><p>Seven years leading designers across time zones. When an idea needs proving, I still build the prototype myself.</p></div>
+      </div>
+      <h3 class="p-h">Case studies</h3>
+      <details class="p-case feat"><summary><span class="p-hero"><img id="aiCaseThumb" alt=""></span><span class="p-fr"><span class="p-ct"><span class="p-co">18Birdies · 2026</span><b>How design ships, redesigned for AI</b><span class="p-role">Head of design · Hands-on · 100% of designers on prototypes, 90% of designs user-tested</span></span><span class="p-read"><span class="p-closed">Read the case study</span><span class="p-opened">Close</span><span class="p-chev" aria-hidden="true">+</span></span></span></summary>
+        <div class="p-cb">
+      <p class="p-lbl" style="margin-top:8px">The problem</p>
+      <p class="p-body">Our designers are in North America and our engineers in Shanghai, 16 hours apart. Every unclear detail in a static mockup became a question that crossed the ocean. I changed what design delivers, so those questions stop being needed.</p>
+      <div class="p-grid"><div><b>1 h</b><span>Of shared working time a day between the two teams</span></div><div><b>19 h</b><span>From an engineer's question to an answer, in work hours</span></div><div><b>3</b><span>Costs in every handoff: waiting, rework, and relaying intent through two languages</span></div></div>
+      <p class="p-lbl">The insight</p>
+      <p class="p-quote">Almost every designer already used AI, yet few teams saw the handoff improve. The gains stayed inside each role. So I didn't roll out a tool; I changed the workflow between roles.</p>
+      <p class="p-lbl">What I changed</p>
+      <ol class="p-chg">
+        <li><b>Prototypes became the deliverable</b><span>Every design ships as Figma plus a working prototype, so motion, states and edge cases are seen, not guessed.</span></li>
+        <li><b>Test before we build</b><span>Prototypes go in front of golfers first. Problems that used to surface in development now surface in a test session.</span></li>
+        <li><b>One library, one language</b><span>Every icon and illustration consolidated into a single library, and the design language put into code.</span></li>
+        <li><b>The design language as a shared contract</b><span>Designers push design-language changes themselves, and the same source feeds app marketing, so what customers see outside the app matches the product.</span></li>
+      </ol>
+      <p class="p-lbl">How I brought engineering along</p>
+      <div class="p-cards"><div><b>Engineering kept every gate</b><span>Designers did not touch production code in the pilot. Engineers wrote, reviewed and merged it, as before.</span></div><div><b>Every concern got a control</b><span>Each objection was answered with a rule engineering could hold us to.</span></div><div><b>Said what it was not</b><span>Not a headcount plan. We measured cycle time and rework, never people.</span></div><div><b>Held the riskiest step back</b><span>Designer-authored style PRs waited until results and trust were in place.</span></div></div>
+      <p class="p-lbl">Results</p>
+      <div class="p-grid res"><div><b>100%</b><span>Of designers moved from Figma-only to Figma plus a working prototype</span></div><div><b>90%</b><span>Of design work user-tested with prototypes before it's built</span></div><div><b>1</b><span>Library for every icon and illustration</span></div><div><b>In code</b><span>The design language, updated by designers and used by app marketing</span></div></div>
+      <p class="p-lbl">My role</p>
+      <p class="p-hands">Hands-on: I wrote the pilot rules and the proposal to leadership, researched how Shopify, Atlassian, Coinbase and others made this change, and prototyped features myself. This room is one of those prototypes.</p>
+      <p class="p-lbl">What's next</p>
+      <p class="p-body">Designer-authored style PRs, once engineering is ready, and a baseline measured from day one on the next team that adopts this.</p>
+        </div></details>
+      <h3 class="p-h">Scope of work</h3>
+      <p class="p-note">Before 18Birdies: news, social, and a fitness wearable built from zero.</p>
+      <div class="p-scope">
+        <article class="p-item">
+          <figure class="p-full"><img src="img/foundation.webp" alt="Design Foundation" loading="lazy"></figure>
+          <div class="p-it"><p class="p-co">NewsBreak</p><h4>Design Foundation</h4><p class="p-role">Design leadership</p><p class="p-out">350+ handcrafted icons and 70+ components, in the most significant update to NewsBreak’s design language.</p><p>I led engineering and design teams to build the product's design system: semantic colors, over 350 handcrafted icons, typography styles and more than 70 components, with accessibility labels and guidance built in.</p></div>
+        </article>
+        <article class="p-item">
+          <figure class="p-full"><img src="img/newsbreak.webp" alt="AI-driven local communities to stay informed and connected" loading="lazy"></figure>
+          <div class="p-it"><p class="p-co">NewsBreak</p><h4>AI-driven local communities to stay informed and connected</h4><p class="p-role">Design strategist · Leadership</p><p class="p-tag">iF Design Award 2022</p><p>NewsBreak is the largest local information platform in the US. I set the strategy and vision for the next creator and news experience, worked with leadership on how the org was shaped, and led the Flagship, Growth and Creator Platform teams.</p></div>
+        </article>
+        <article class="p-item">
+          <figure class="p-full"><img src="img/publisher.webp" alt="A publisher platform with AI-assisted writing" loading="lazy"></figure>
+          <div class="p-it"><p class="p-co">NewsBreak</p><h4>A publisher platform with AI-assisted writing</h4><p class="p-role">Design strategy · Execution</p><p>AI tools let publishers generate content from prompts and ideas and tune their writing to the tone they want: topic suggestions with linked sources, an inline AI toolbar, and outline-first drafting with Replace, Insert, Rewrite and Continue writing.</p></div>
+        </article>
+        <article class="p-item">
+          <figure class="p-full"><img src="img/li-notify.webp" alt="The notification platform, and the T.R.A.P. test" loading="lazy"></figure>
+          <div class="p-it"><p class="p-co">LinkedIn</p><h4>The notification platform, and the T.R.A.P. test</h4><p class="p-role">Design strategy · Cross-team</p><p>In 2018 it took two months to work with the Premium and Learning teams just to tell members about free courses. That led to a platform that lets teams across LinkedIn reach members through in-app, push and email, with guidance built in. To keep every notification worth receiving we wrote <b>T.R.A.P.</b>: Timely, Relevant, Actionable, Purposeful.</p></div>
+        </article>
+        <article class="p-item">
+          <figure class="p-full"><img src="img/li-system.webp" alt="A warmer, more welcoming design system" loading="lazy"></figure>
+          <div class="p-it"><p class="p-co">LinkedIn</p><h4>A warmer, more welcoming design system</h4><p class="p-role">Design system · Visual design</p><p>Part of the tiger team that co-led LinkedIn's new look from 2019: a warmer palette, softer shapes, less of the old blue so blue clearly means action, more whitespace, and text scaling, bigger touch targets and stronger contrast.</p></div>
+        </article>
+        <article class="p-item">
+          <figure class="p-full"><img src="img/li-guest.webp" alt="The guest job seeker experience" loading="lazy"></figure>
+          <div class="p-it"><p class="p-co">LinkedIn</p><h4>The guest job seeker experience</h4><p class="p-role">Design strategy · Execution</p><p>For many people the signed-out experience is their first look at LinkedIn. I led design across several pillar teams, drove the strategy and roadmap, and took the work from ideation to launch.</p></div>
+        </article>
+        <article class="p-item">
+          <figure class="p-full"><img src="img/moov.webp" alt="Building the next-generation fitness coach" loading="lazy"></figure>
+          <div class="p-it"><p class="p-co">Moov</p><h4>Building the next-generation fitness coach</h4><p class="p-role">Founding team · 0→1</p><p class="p-tag">Red Dot Award 2016</p><p class="p-out">$1M+ in crowdfunding in one week, 3 wearables in Apple stores across 20 countries, 3 apps at the top of the App Store fitness chart.</p><p>Moov wearables read movement and heart rate and coach people through workouts in real time. On the founding team I worked across California and Shenzhen, from instructor videos to UI and hardware design, and scaled the design team to 7.</p></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="pane" data-pane="architecture" data-title="Architecture" data-lbl="02 · the model on the sill" hidden>
+      <div class="p-soon"><p class="p-lbl">Coming soon</p><p class="p-quote">Drawings and models are on their way to this shelf.</p></div>
+    </div>
+
+    <div class="pane" data-pane="artwork" data-title="Artwork" data-lbl="03 · the iPhone" hidden>
+      <div class="p-soon"><p class="p-lbl">Coming soon</p><p class="p-quote">Photographs are being edited. They'll hang here, and on the phone on the desk.</p></div>
+    </div>
+
+    <div class="pane" data-pane="library" data-title="Library" data-lbl="04 · the books" hidden>
+      <p class="p-note">Sample list. Swap in the books you are actually reading.</p>
+      
+    <div class="rack" id="rack" role="group" aria-label="Books on the shelf"></div>
+    <div class="pick" id="pick" aria-live="polite"></div>
+    <div class="steps"><button type="button" id="prevB">← Previous</button><button type="button" id="nextB">Next →</button></div>
+  
+    </div>
+
+    <div class="pane" data-pane="food" data-title="Food" data-lbl="05 · the cookies" hidden>
+      <p class="p-note">Sample recipe. Swap in your own.</p>
+      <div class="recipe">
+    <h3>Chocolate chip cookies</h3>
+    <p class="meta">About 20 cookies · 30 min, plus 30 min chilling</p>
+    <h4>Ingredients</h4>
+    <ul>
+      <li><span>Unsalted butter, soft</span><b>115 g</b></li>
+      <li><span>Brown sugar</span><b>100 g</b></li>
+      <li><span>Caster sugar</span><b>50 g</b></li>
+      <li><span>Egg</span><b>1</b></li>
+      <li><span>Vanilla extract</span><b>1 tsp</b></li>
+      <li><span>Plain flour</span><b>180 g</b></li>
+      <li><span>Baking soda</span><b>½ tsp</b></li>
+      <li><span>Salt</span><b>½ tsp</b></li>
+      <li><span>Dark chocolate, chopped</span><b>150 g</b></li>
+    </ul>
+    <h4>Method</h4>
+    <ol>
+      <li>Beat the butter and both sugars for 2 minutes, until pale.</li>
+      <li>Beat in the egg and vanilla.</li>
+      <li>Fold in the flour, baking soda and salt, then the chocolate.</li>
+      <li>Chill the dough for 30 minutes.</li>
+      <li>Bake at 175 °C for 10–12 minutes, until the edges are golden.</li>
+      <li>Leave on the tray for 5 minutes; they firm up as they cool.</li>
+    </ol>
+  </div>
+
+    </div>
+
+    <div class="pane" data-pane="about" data-title="About" data-lbl="07 · the laptop" hidden>
+      <p class="p-lede">I'm Xiaoming Zhang, a hands-on Head of Design. Fifteen years across 18Birdies, NewsBreak, LinkedIn, Moov and more, building products, teams and design systems, and still building with my own hands.</p>
+      <div class="p-grid"><div><b>15+ yrs</b><span>Designing products, 7 of them leading teams</span></div><div><b>100%</b><span>Of 18Birdies designers hand off Figma plus a working prototype</span></div><div><b>90%</b><span>Of 18Birdies design work user-tested with prototypes</span></div><div><b>20</b><span>Countries where Moov's wearables sold in Apple stores</span></div></div>
+      <p class="p-lbl">Career</p>
+      <ul class="p-career">
+        <li><b>18Birdies</b><span class="r">Design leadership · now</span><p>The golf app across product, research and brand, with designers in the US and Shanghai.</p></li>
+        <li><b>NewsBreak</b><span class="r">Design strategist · Leadership</span><p>Led the Flagship, Growth and Creator Platform teams; shipped the Design Foundation and the AI publisher platform.</p></li>
+        <li><b>LinkedIn</b><span class="r">Design across pillar teams</span><p>Guest experience, the notification platform, and the new design system's warmer look.</p></li>
+        <li><b>Moov</b><span class="r">Founding team</span><p>3 wearables and 3 apps from California and Shenzhen; scaled design to 7.</p></li>
+        <li><b>Earlier</b><span class="r">Craft years</span><p>Sanity &amp; Self, realtor.com, Clipular, Microsoft and Xiaomi.</p></li>
+      </ul>
+      <p class="p-lbl">How I lead</p>
+      <div class="p-three">
+        <div><h4>Change the workflow, not just the tool</h4><p>An AI tool speeds up each role but leaves the handoffs untouched. The gains come from redesigning how work moves between design, product and engineering.</p></div>
+        <div><h4>Build the foundation before the speed</h4><p>AI output ignores a design system it can't read. The library and the design language in code came before asking anyone to go faster.</p></div>
+        <div><h4>Lead from the work</h4><p>I prototype, write the rules and do the research myself. It's how I know what I'm asking of the team.</p></div>
+      </div>
+      <p class="p-lbl">A principle I wrote at LinkedIn</p>
+      <div class="p-trap"><div><b>T</b><span>Timely</span></div><div><b>R</b><span>Relevant</span></div><div><b>A</b><span>Actionable</span></div><div><b>P</b><span>Purposeful</span></div></div>
+      <p class="p-lbl">What I learned</p>
+      <div class="p-three">
+        <div><h4>What I'd do differently</h4><p>Measure first. None of our handoff costs were tracked before the change, so the pilot spent its first week building a baseline.</p></div>
+        <div><h4>What surprised me</h4><p>The hardest part wasn't the tools. It was trust: engineering needed to see every gate stay in their hands.</p></div>
+      </div>
+      <p class="p-lbl">Kind words</p>
+      <div class="p-quotes">
+        <figure><blockquote>“You put in so much effort to make this team better, help folks step up as leaders, bring products to life, and build stronger connections with everyone.”</blockquote><figcaption>A designer on my team</figcaption></figure>
+        <figure><blockquote>“Your willingness to mentor, your hands-on and meticulous approach, and your knack for tackling creative challenges holistically are truly inspiring.”</blockquote><figcaption>A product leader I worked with</figcaption></figure>
+        <figure><blockquote>“Her ability to translate our vision into design, with real empathy for users, shaped our brand's identity and user loyalty.”</blockquote><figcaption>A founder I worked with</figcaption></figure>
+      </div>
+      <div class="p-awards"><span>iF Design Award 2022 · NewsBreak</span><span>Red Dot Award 2016 · Moov</span></div>
+      <p class="p-lbl">Contact</p>
+      <p class="p-quote" style="margin-bottom:14px">Open to Head of Design roles. Tell me about the team, the product and the problem worth solving.</p>
+      <div class="p-mail"><a href="mailto:ming@xiaomingstudio.com">ming@xiaomingstudio.com</a><button type="button" id="copyMail">Copy email</button></div>
+    </div>
+
+    <footer class="p-foot"><button type="button" id="sheetBack">← Back to the room</button><span>© 2026 Xiaoming Zhang</span></footer>
+  </article>
+  </div>
+</div>
+<div class="tip" id="tip"></div>
+<noscript><p>This page is a real-time scene and needs JavaScript.</p></noscript>
+
+<script>
+{
+const cv = document.getElementById('scene'); let g = cv.getContext('2d');
+const btn = document.getElementById('play'), lbl = document.getElementById('lbl'), ico = document.getElementById('ico'), clock = document.getElementById('clock');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const IW = 1774, IH = 887;
+// three depth layers cut from the painting: the view outside stays put, the room and the person drift
+const L_OUT = new Image(), L_ROOM = new Image(), L_ME = new Image();
+[L_OUT, L_ROOM, L_ME].forEach(im => { im.decoding = 'async'; im.fetchPriority = 'high'; });
+L_OUT.src = 'outside.jpg'; L_ROOM.src = 'room.webp'; L_ME.src = 'person.webp';
+Promise.all([L_OUT, L_ROOM, L_ME].map(im => im.decode().catch(() => {}))).then(() => cv.classList.add('in'));
+const ME_AT = [467, 354], ME_SX = 1, ME_CX = 910;
+const DEPTH = { room: [11, 6], me: [26, 13] };   // how far each layer travels, in picture pixels
+
+/* ---------- places in the painting (picture pixels) ---------- */
+const GLASS = [18, 0, 1757, 500];
+const LAMP = [330, 392], MUG = [295, 604], LANTERN = [1705, 455];
+// screen corners: top-left, top-right, bottom-right, bottom-left
+const SCR_MON = [[600,316],[1144,316],[1144,592],[600,592]];
+const LID = [[1198,477],[1410,477],[1411,604],[1197,604]];
+const SCR_LAP = [[1201,481],[1406,481],[1407,600],[1200,600]];
+// the iPhone now leans on the wall, its foot on the desk (the stand is gone)
+const PHONE = [[505,660],[551,663],[518,706],[462,701]];   // flat on the desk; its far short edge (with the island) is top
+const inset = (Q, a, b) => [0, 1, 2, 3].map(k => { const u = k === 1 || k === 2 ? 1 - a : a, v = k >= 2 ? 1 - b : b; return [
+  (Q[0][0] * (1 - u) + Q[1][0] * u) * (1 - v) + (Q[3][0] * (1 - u) + Q[2][0] * u) * v,
+  (Q[0][1] * (1 - u) + Q[1][1] * u) * (1 - v) + (Q[3][1] * (1 - u) + Q[2][1] * u) * v]; });
+const SCR_PHO = inset(PHONE, .06, .035);
+// the books stand between two bookends on the right of the desk
+// the eight spines between the bookends, as they stand in the picture
+const SPINE_X = [1486, 1515, 1543, 1568, 1595, 1623, 1655, 1685, 1718], SPINE_TOP = 540, SPINE_BOT = 674;
+
+/* ---------- bookshelf (sample list) ---------- */
+const BOOKS = [
+  { g: 'Code', c: '#3f5a3a', fg: '#e9dcb8', w: 1.1, h: .86, t: 'Hackers & Painters', a: 'Paul Graham', n: 'Treats programming as a craft of making, closer to painting and writing than to engineering.' },
+  { g: 'Code', c: '#b8a27a', fg: '#2a2016', w: 1.25, h: .94, t: 'The Pragmatic Programmer', a: 'David Thomas, Andrew Hunt', n: 'Habits and attitudes more than syntax; almost every chapter is usable the next morning.' },
+  { g: 'Music', c: '#7a2e22', fg: '#f1dcc4', w: 1, h: .8, t: 'This Is Your Brain on Music', a: 'Daniel Levitin', n: 'Why a melody moves us, explained through rhythm, expectation and how the brain listens.' },
+  { g: 'Music', c: '#e3d8c3', fg: '#3a2a1e', w: .95, h: .9, t: 'How Music Works', a: 'David Byrne', n: 'Music takes its shape from where it is played, from cathedrals to headphones.' },
+  { g: 'Design & architecture', c: '#c2532e', fg: '#fbeee0', w: 1.05, h: .88, t: 'The Design of Everyday Things', a: 'Donald A. Norman', n: 'Good design tells you how to use it; when people get it wrong, the design is usually to blame.' },
+  { g: 'Design & architecture', c: '#1f2a33', fg: '#d9e3ea', w: 1.35, h: 1, t: 'Designing Interfaces', a: 'Jenifer Tidwell et al.', n: 'A field guide to common interface patterns, handy to keep open while building.' },
+  { g: 'Design & architecture', c: '#6d5a3e', fg: '#efe2c4', w: 1.15, h: .84, t: 'The Timeless Way of Building', a: 'Christopher Alexander', n: 'On the quality that makes a place feel alive; the root of the design-patterns movement.' },
+  { g: 'Baking', c: '#d9b26a', fg: '#3a2612', w: 1.2, h: .92, t: 'Flour Water Salt Yeast', a: 'Ken Forkish', n: 'Real bread at home from four ingredients, with schedules that fit around a working day.' }
+];
+// original motifs for the drawn covers, one per shelf section
+const MOTIF = {
+  'Code': '<svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="6" width="14" height="14"/><rect x="23" y="6" width="14" height="14"/><rect x="40" y="6" width="14" height="14" fill="currentColor"/><rect x="6" y="23" width="14" height="14"/><rect x="23" y="23" width="14" height="14" fill="currentColor"/><rect x="40" y="23" width="14" height="14"/><rect x="6" y="40" width="14" height="14" fill="currentColor"/><rect x="23" y="40" width="14" height="14"/><rect x="40" y="40" width="14" height="14"/></svg>',
+  'Music': '<svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2"><circle cx="30" cy="30" r="26"/><circle cx="30" cy="30" r="18"/><circle cx="30" cy="30" r="10"/><circle cx="30" cy="30" r="3" fill="currentColor"/></svg>',
+  'Design & architecture': '<svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 54V26a22 22 0 0 1 44 0v28"/><path d="M18 54V30a12 12 0 0 1 24 0v24"/><path d="M4 54h52"/></svg>',
+  'Baking': '<svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="30" cy="34" rx="25" ry="17"/><path d="M16 26c4 4 8 4 12 0M28 22c4 4 8 4 12 0M34 32c4 4 8 4 12 0"/></svg>'
+};
+const rackEl = document.getElementById('rack'), pickEl = document.getElementById('pick');
+let sel = 0;
+rackEl.innerHTML = BOOKS.map((b, i) =>
+  (i && BOOKS[i - 1].g !== b.g ? '<span class="gap"></span>' : '') +
+  `<button class="sp" type="button" data-i="${i}" aria-pressed="false" aria-label="${b.t} by ${b.a}" style="--c:${b.c};--fg:${b.fg};--w:${Math.round(30 * b.w)}px;--h:${Math.round(196 * b.h)}px"><span>${b.t}</span></button>`).join('');
+const spines = [...rackEl.querySelectorAll('.sp')];
+function showBook(i){
+  sel = (i + BOOKS.length) % BOOKS.length; const b = BOOKS[sel];
+  spines.forEach((el, k) => el.setAttribute('aria-pressed', k === sel));
+  pickEl.innerHTML = `<div class="cover" style="--c:${b.c};--fg:${b.fg}"><b>${b.t}</b>${MOTIF[b.g]}<i>${b.a}</i></div>
+    <div><p class="grp">${b.g} · ${sel + 1} of ${BOOKS.length}</p><h3>${b.t}</h3><p class="au">${b.a}</p><p class="n">${b.n}</p></div>`;
+}
+rackEl.addEventListener('click', e => { const el = e.target.closest('.sp'); if (el) showBook(+el.dataset.i); });
+document.getElementById('prevB').addEventListener('click', () => showBook(sel - 1));
+document.getElementById('nextB').addEventListener('click', () => showBook(sel + 1));
+showBook(0);
+/* ---------- music ---------- */
+const BPM = 74, STEP = 60 / BPM / 4;
+const CH = [[53,57,60,64],[52,55,59,62],[50,53,57,60],[48,52,55,59]];
+const PAT = { kick:'x.........x.....', snr:'....x.......x...', hat:'x.x.x.x.x.x.x.x.', keys:'x.....x...x.....' };
+const PENTA = [72,74,76,79,81,84];
+let ac = null, master, an, freq, wet, noiseBuf, playing = false, nextT = 0, step = 0, startT = 0, elapsed = 0, timer = null, hitT = -9;
+const visQ = [];
+const mtof = m => 440 * 2 ** ((m - 69) / 12);
+
+function initAudio(){
+  ac = new (window.AudioContext || window.webkitAudioContext)();
+  const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3200; lp.Q.value = .4;
+  const comp = ac.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 3;
+  master = ac.createGain(); master.gain.value = .8;
+  an = ac.createAnalyser(); an.fftSize = 256; freq = new Uint8Array(an.frequencyBinCount);
+  master.connect(lp); lp.connect(comp); comp.connect(an); an.connect(ac.destination);
+  const len = ac.sampleRate * 2.6, ir = ac.createBuffer(2, len, ac.sampleRate);
+  for (let c = 0; c < 2; c++){ const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random()*2-1) * (1 - i/len) ** 3; }
+  const rv = ac.createConvolver(); rv.buffer = ir; wet = ac.createGain(); wet.gain.value = .32; wet.connect(rv); rv.connect(master);
+  noiseBuf = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate);
+  const nd = noiseBuf.getChannelData(0); let b = 0;
+  for (let i = 0; i < nd.length; i++){ b = .97 * b + .03 * (Math.random()*2-1); nd[i] = (Math.random()*2-1) * .5 + b * 4; }
+  // rain on the window: looped soft noise, outside the music bus
+  const rain = ac.createBufferSource(); rain.buffer = noiseBuf; rain.loop = true;
+  const rl = ac.createBiquadFilter(); rl.type = 'lowpass'; rl.frequency.value = 1400;
+  const rh = ac.createBiquadFilter(); rh.type = 'highpass'; rh.frequency.value = 250;
+  const rg = ac.createGain(); rg.gain.value = .22;
+  rain.connect(rh); rh.connect(rl); rl.connect(rg); rg.connect(ac.destination); rain.start();
+}
+function env(gn, t, peak, a, d){ gn.gain.setValueAtTime(0.0001, t); gn.gain.exponentialRampToValueAtTime(peak, t + a); gn.gain.exponentialRampToValueAtTime(0.0001, t + a + d); }
+function noise(t, type, f, peak, d){
+  const s = ac.createBufferSource(); s.buffer = noiseBuf;
+  const fl = ac.createBiquadFilter(); fl.type = type; fl.frequency.value = f;
+  const gn = ac.createGain(); env(gn, t, peak, .002, d);
+  s.connect(fl); fl.connect(gn); gn.connect(master); s.start(t, Math.random()); s.stop(t + d + .05);
+  return gn;
+}
+function kick(t){ const o = ac.createOscillator(), gn = ac.createGain(); o.frequency.setValueAtTime(130, t); o.frequency.exponentialRampToValueAtTime(42, t + .14); env(gn, t, .95, .003, .38); o.connect(gn); gn.connect(master); o.start(t); o.stop(t + .45); }
+function epiano(m, t, v, len){
+  const f = mtof(m), gn = ac.createGain(); env(gn, t, v, .012, len);
+  [['sine',1,1],['triangle',2,.18],['sine',3.01,.05]].forEach(([ty, mul, lv]) => {
+    const o = ac.createOscillator(), og = ac.createGain(); o.type = ty; o.frequency.value = f * mul; og.gain.value = lv;
+    o.connect(og); og.connect(gn); o.start(t); o.stop(t + len + .1);
+  });
+  gn.connect(master); gn.connect(wet);
+}
+function bass(m, t){ const o = ac.createOscillator(), gn = ac.createGain(); o.type = 'triangle'; o.frequency.value = mtof(m); env(gn, t, .5, .01, .5); o.connect(gn); gn.connect(master); o.start(t); o.stop(t + .6); }
+function lead(m, t){
+  const o = ac.createOscillator(), lfo = ac.createOscillator(), lg = ac.createGain(), gn = ac.createGain();
+  o.frequency.value = mtof(m); lfo.frequency.value = 5; lg.gain.value = 3; lfo.connect(lg); lg.connect(o.frequency);
+  env(gn, t, .11, .02, .7); o.connect(gn); gn.connect(master); gn.connect(wet); o.start(t); lfo.start(t); o.stop(t + .8); lfo.stop(t + .8);
+}
+function schedule(s, t){
+  const i = s % 16, ch = CH[Math.floor(s / 16) % 4], tt = t + ((i % 2) ? STEP * .3 : 0);
+  let k = false;
+  if (PAT.kick[i] === 'x' || (i === 7 && Math.random() < .3)){ kick(tt); k = true; }
+  if (PAT.snr[i] === 'x') noise(tt, 'bandpass', 1900, .3, .2).connect(wet);
+  if (PAT.hat[i] === 'x' || Math.random() < .15) noise(tt, 'highpass', 7500, i % 4 ? .035 : .06, .045);
+  if (PAT.keys[i] === 'x') ch.forEach((m, j) => epiano(m, tt + j * .018, .09, i === 0 ? 2.2 : 1.1));
+  if (PAT.keys[i] === 'x') bass(ch[0] - 12, tt);
+  if (i % 2 === 0 && i && Math.random() < .26) lead(PENTA[Math.floor(Math.random() * PENTA.length)], tt);
+  if (k) visQ.push(tt);
+}
+function tick(){ while (nextT < ac.currentTime + .12){ schedule(step, nextT); nextT += STEP; step++; } }
+async function toggle(){
+  try{
+    if (!ac) initAudio();
+    if (!playing){ await ac.resume(); nextT = ac.currentTime + .06; startT = ac.currentTime - elapsed; timer = setInterval(tick, 25); playing = true; }
+    else { clearInterval(timer); elapsed = ac.currentTime - startT; playing = false; await ac.suspend(); }
+  } catch(e){ lbl.textContent = 'Audio unavailable'; return; }
+  btn.setAttribute('aria-pressed', playing);
+  syncNav();
+  lbl.textContent = playing ? 'Pause' : 'Play';
+  ico.innerHTML = playing ? '<path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/>' : '<path d="M4 2.5v11l9-5.5z" fill="currentColor"/>';
+}
+btn.addEventListener('click', toggle);
+
+/* ---------- live layers ---------- */
+let W = 0, H = 0, dpr = 1, s = 1, bx = 0, by = 0, cx = 0, cy = 0, tx = 0, ty = 0, lastMove = -99, level = 0, flick = 1, kickGlow = 0;
+let roomX = 0, roomY = 0, meX = 0, meY = 0;
+const rnd = (a, b) => a + Math.random() * (b - a);
+const streaks = Array.from({ length: 150 }, () => ({ x: rnd(GLASS[0], GLASS[2]), y: rnd(-40, GLASS[3]), v: rnd(650, 1050), l: rnd(14, 34), a: rnd(.06, .18) }));
+const drips = Array.from({ length: 36 }, () => ({ x: rnd(30, 1740), y: rnd(10, 560), r: rnd(1.6, 3.2), v: 0, wait: rnd(0, 8) }));
+const puff = document.createElement('canvas'); puff.width = puff.height = 32;
+{ const x = puff.getContext('2d'), gr = x.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, 'rgba(255,248,238,1)'); gr.addColorStop(1, 'rgba(255,248,238,0)'); x.fillStyle = gr; x.fillRect(0, 0, 32, 32); }
+const wisps = Array.from({ length: 5 }, (_, k) => ({ p: k / 5, o: rnd(-5, 5) }));
+
+function resize(){
+  dpr = Math.min(devicePixelRatio || 1, 1.5); W = innerWidth; H = innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr;
+  tall = W / H < 1.1;
+  if (tall){
+    // portrait: frame the desk from the lamp to the books, centred a little below the middle
+    s = Math.max(W / 1250, H * .37 / IH);
+    bx = W / 2 - 905 * s; by = H * .57 - 520 * s;
+  } else {
+    s = Math.max(W / IW, H / IH) * 1.045;
+    bx = Math.min(0, Math.max(W - IW * s, W / 2 - .5 * IW * s));
+    by = Math.min(0, Math.max(H - IH * s, H / 2 - .52 * IH * s));
+  }
+  backdrop = null;
+}
+// portrait backdrop: the outside, blurred and darkened, painted once per size
+let tall = false, backdrop = null;
+function makeBackdrop(){
+  const c = document.createElement('canvas'); c.width = Math.ceil(W * dpr / 4); c.height = Math.ceil(H * dpr / 4); const x = c.getContext('2d');
+  const k = Math.max(c.width / IW, c.height / 530); x.filter = 'blur(6px) brightness(.55)';
+  x.drawImage(L_OUT, (c.width - IW * k) / 2, 0, IW * k, 530 * k);
+  x.filter = 'none'; const gr = x.createLinearGradient(0, c.height * .5, 0, c.height); gr.addColorStop(0, 'rgba(26,19,14,0)'); gr.addColorStop(.35, '#1a130e'); x.fillStyle = gr; x.fillRect(0, 0, c.width, c.height);
+  return c;
+}
+addEventListener('pointermove', e => { tx = e.clientX / W * 2 - 1; ty = e.clientY / H * 2 - 1; lastMove = performance.now() / 1000; });
+addEventListener('resize', resize);
+
+let curX = 0, curY = 0, shelfHover = false;
+// point inside a screen quad at (u,v), 0..1 across and down
+const qp = (Q, u, v) => [
+  (Q[0][0] * (1 - u) + Q[1][0] * u) * (1 - v) + (Q[3][0] * (1 - u) + Q[2][0] * u) * v,
+  (Q[0][1] * (1 - u) + Q[1][1] * u) * (1 - v) + (Q[3][1] * (1 - u) + Q[2][1] * u) * v
+];
+function quadPath2(Q){ Q.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); }
+function quadPath(Q){ g.beginPath(); Q.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); }
+function quadRect(Q, u0, v0, u1, v1, fill){ quadPath([qp(Q, u0, v0), qp(Q, u1, v0), qp(Q, u1, v1), qp(Q, u0, v1)]); g.fillStyle = fill; g.fill(); }
+function glow(x, y, r, color, a){
+  const gr = g.createRadialGradient(x, y, 0, x, y, r);
+  gr.addColorStop(0, color.replace('A', a)); gr.addColorStop(1, color.replace('A', 0));
+  g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2);
+}
+
+// the screens show the work: each opens its part of the portfolio
+// the monitor: a Claude Code session on the left, a design-system guideline page on the right.
+// Both are drawn as abstract marks (bars, swatches, shapes), so they read as a terminal and a guideline, not as words.
+const pics = {};
+['portrait-sm'].forEach(n => { const im = new Image(); im.src = `img/${n}.webp`; pics[n] = im; });
+const SPLIT = .56;
+// a session as word lengths: each number is a word, drawn as a bar
+const TERM = [
+  { t: 'box' }, { t: 'gap' },
+  { t: 'you', w: [5, 1, 9, 9, 11, 5, 6] }, { t: 'you2', w: [9, 3, 5, 8, 3, 3, 6, 7] }, { t: 'gap' },
+  { t: 'say', w: [3, 4, 3, 6, 7, 4, 5, 3, 5] },
+  { t: 'tool', n: 4, w: [13] }, { t: 'out', w: [4, 2, 5] },
+  { t: 'tool', n: 5, w: [20] }, { t: 'out', w: [5, 3, 5, 2, 20] },
+  { t: 'tool', n: 5, w: [24] }, { t: 'out', w: [5, 3, 5, 2, 24] },
+  { t: 'tool', n: 6, w: [11] }, { t: 'out', w: [7, 11, 4, 1, 9, 3, 1, 7] },
+  { t: 'del', w: [2, 1, 14] }, { t: 'add', w: [2, 1, 5, 9, 2] }, { t: 'add', w: [2, 1, 9, 16, 2] }, { t: 'add', w: [2, 1, 7, 18, 2] },
+  { t: 'tool', n: 4, w: [3, 3, 3] }, { t: 'out', w: [4, 5, 2, 3, 2] }, { t: 'out2', w: [1, 6, 23] },
+  { t: 'say', w: [4, 7, 9, 3, 5, 8, 3, 4] }, { t: 'say2', w: [2, 15, 4, 1, 4, 5, 2, 6] },
+  { t: 'gap' }
+];
+const T_START = 1.4, T_STEP = .38;
+const MON_K = .625, monCv = document.createElement('canvas'); monCv.width = 1904 * MON_K; monCv.height = 1012 * MON_K;
+const mg = monCv.getContext('2d');
+let monKey = '';
+// the AI case uses the monitor's own picture, rendered once with the session finished
+function paintCaseArt(){
+  renderMonitor(T_START + T_STEP * (TERM.length + 2) + 30); const url = monCv.toDataURL('image/jpeg', .88); monKey = '';
+  ['aiCaseImg', 'aiCaseThumb'].forEach(id => { const el = document.getElementById(id); if (el) el.src = url; });
+}
+const SPIN = ['·', '✢', '✳', '✶', '✻', '✽', '✻', '✶', '✳', '✢'];
+function bars(x, y, words, cw, h, color){
+  mg.fillStyle = color;
+  words.forEach(n => { const w = n * cw; mg.beginPath(); mg.roundRect(x, y, w, h, h / 2); mg.fill(); x += w + cw; });
+  return x;
+}
+function renderMonitor(t){
+  const shown = Math.max(0, Math.min(TERM.length, Math.floor((t - T_START) / T_STEP))), busy = shown >= 5 && shown < TERM.length - 1;
+  const blink = (t * 1.6 | 0) % 2, spin = busy ? (t * 8 | 0) % SPIN.length : -1;
+  const key = shown + ':' + blink + ':' + spin + ':' + (t * 8 | 0);
+  if (key === monKey) return; monKey = key;
+  mg.setTransform(MON_K, 0, 0, MON_K, 0, 0);
+  const W2 = 1904, H2 = 1012, TW = W2 * SPLIT;
+  const ORANGE = '#d97757', INK = '#d9d6cd', DIM = '#6f6c64', FAINT = '#4a4842';
+  // ---- terminal
+  mg.fillStyle = '#141413'; mg.fillRect(0, 0, TW, H2);
+  mg.fillStyle = '#20201d'; mg.fillRect(0, 0, TW, 40);
+  ['#ff5f57', '#febc2e', '#28c840'].forEach((c, i) => { mg.fillStyle = c; mg.beginPath(); mg.arc(24 + i * 22, 20, 6.5, 0, 7); mg.fill(); });
+  bars(TW / 2 - 110, 15, [6, 1, 18], 7, 10, '#3d3c37');
+  const X = 30, LH = 22, CW = 8.5, BH = 9; let y = 62;
+  for (let i = 0; i < shown; i++){
+    const L = TERM[i];
+    if (L.t === 'box'){
+      mg.strokeStyle = ORANGE; mg.lineWidth = 2; mg.beginPath(); mg.roundRect(X - 6, y, TW * .62, 92, 8); mg.stroke();
+      mg.fillStyle = ORANGE; mg.font = '600 18px ui-monospace, Menlo, monospace'; mg.textBaseline = 'top'; mg.fillText('✻', X + 10, y + 14);
+      bars(X + 38, y + 18, [7, 2, 6, 5], CW, BH + 1, INK);
+      bars(X + 38, y + 44, [5, 3, 4, 7, 3, 4, 7, 5], CW * .8, BH - 1, DIM);
+      bars(X + 38, y + 64, [4, 19], CW * .8, BH - 1, DIM);
+      y += 106; continue;
+    }
+    if (L.t === 'gap'){ y += 8; continue; }
+    const by = y + (LH - BH) / 2;
+    if (L.t === 'you' || L.t === 'you2'){
+      mg.fillStyle = '#23221e'; mg.fillRect(X - 6, y, TW - 2 * X + 12, LH);
+      if (L.t === 'you') bars(X + 2, by, [1], CW, BH, DIM);
+      bars(X + 24, by, L.w, CW, BH, INK);
+    } else if (L.t === 'say' || L.t === 'say2'){
+      if (L.t === 'say'){ mg.fillStyle = INK; mg.beginPath(); mg.arc(X + 6, y + LH / 2, 4, 0, 7); mg.fill(); }
+      bars(X + 24, by, L.w, CW, BH, INK);
+    } else if (L.t === 'tool'){
+      mg.fillStyle = '#6fbf73'; mg.beginPath(); mg.arc(X + 6, y + LH / 2, 4, 0, 7); mg.fill();
+      const nx = bars(X + 24, by - 1, [L.n], CW, BH + 2, '#f1eee6');
+      bars(nx, by, L.w, CW, BH, '#a9a59b');
+    } else if (L.t === 'out' || L.t === 'out2'){
+      if (L.t === 'out'){ mg.strokeStyle = FAINT; mg.lineWidth = 2; mg.beginPath(); mg.moveTo(X + 30, y + 3); mg.lineTo(X + 30, y + LH / 2); mg.lineTo(X + 40, y + LH / 2); mg.stroke(); }
+      bars(X + 50, by, L.w, CW * .85, BH - 1, DIM);
+    } else if (L.t === 'add' || L.t === 'del'){
+      mg.fillStyle = L.t === 'add' ? 'rgba(80,170,95,.22)' : 'rgba(220,85,75,.22)'; mg.fillRect(X + 44, y + 1, TW - X - 84, LH - 2);
+      bars(X + 54, by, L.w, CW * .85, BH - 1, L.t === 'add' ? '#8fcf97' : '#e6928a');
+    }
+    y += LH;
+  }
+  if (busy){
+    y += 6; mg.fillStyle = ORANGE; mg.font = '600 16px ui-monospace, Menlo, monospace'; mg.textBaseline = 'top'; mg.fillText(SPIN[spin], X + 1, y + 2);
+    bars(X + 24, y + (LH - BH) / 2, [12], CW, BH, ORANGE); bars(X + 24 + 13 * CW, y + (LH - BH) / 2, [5, 3, 10], CW * .85, BH - 1, DIM);
+  }
+  const iy = H2 - 86;
+  mg.strokeStyle = '#3d3b36'; mg.lineWidth = 2; mg.beginPath(); mg.roundRect(X - 6, iy, TW - 2 * X + 12, 40, 8); mg.stroke();
+  bars(X + 8, iy + 15, [1], CW, BH, DIM);
+  if (blink && !busy){ mg.fillStyle = INK; mg.fillRect(X + 26, iy + 10, 9, 20); }
+  bars(X + 2, iy + 52, [2, 6, 5, 2, 15], CW * .75, BH - 2, FAINT);
+
+  // ---- an AI-era design system: tokens feed components, components assemble screens, a prompt drives it
+  const GX = TW, GW = W2 - TW, ph = (t * .5) % 1;
+  mg.fillStyle = '#0f1013'; mg.fillRect(GX, 0, GW, H2);
+  mg.fillStyle = 'rgba(255,255,255,.07)';
+  for (let yy = 70; yy < H2; yy += 28) for (let xx = GX + 14; xx < W2; xx += 28) mg.fillRect(xx, yy, 2, 2);
+  mg.fillStyle = '#17181c'; mg.fillRect(GX, 0, GW, 40);
+  mg.fillStyle = '#2a2b31'; mg.beginPath(); mg.roundRect(GX + GW / 2 - 120, 11, 240, 18, 9); mg.fill();
+  const AI1 = '#9b8cff', AI2 = '#ff8a5c', AI3 = '#5ce1e6';
+  const grad = (x0, y0, x1, y1) => { const gr = mg.createLinearGradient(x0, y0, x1, y1); gr.addColorStop(0, AI1); gr.addColorStop(.5, '#e07fd0'); gr.addColorStop(1, AI2); return gr; };
+  const card = (x, y2, w, h, dot) => {
+    mg.fillStyle = '#1a1b20'; mg.beginPath(); mg.roundRect(x, y2, w, h, 14); mg.fill();
+    mg.strokeStyle = '#2c2d34'; mg.lineWidth = 2; mg.stroke();
+    mg.fillStyle = dot; mg.beginPath(); mg.arc(x + 22, y2 + 24, 6, 0, 7); mg.fill();
+    mg.fillStyle = '#3a3b43'; mg.beginPath(); mg.roundRect(x + 38, y2 + 19, 70, 10, 5); mg.fill();
+  };
+  // nodes
+  const A = { x: GX + 36, y: 212, w: 230, h: 250 }, B = { x: GX + 318, y: 196, w: 210, h: 290 }, C = { x: GX + 580, y: 188, w: 228, h: 420 };
+  // edges first, with light travelling along them
+  const edge = (x0, y0, x1, y1) => {
+    mg.strokeStyle = grad(x0, y0, x1, y1); mg.lineWidth = 3; mg.globalAlpha = .7;
+    mg.beginPath(); mg.moveTo(x0, y0); mg.bezierCurveTo(x0 + 60, y0, x1 - 60, y1, x1, y1); mg.stroke(); mg.globalAlpha = 1;
+    [0, .5].forEach(o => { const u = (ph + o) % 1, iu = 1 - u;
+      const px = iu ** 3 * x0 + 3 * iu * iu * u * (x0 + 60) + 3 * iu * u * u * (x1 - 60) + u ** 3 * x1;
+      const py = iu ** 3 * y0 + 3 * iu * iu * u * y0 + 3 * iu * u * u * y1 + u ** 3 * y1;
+      mg.save(); mg.shadowColor = '#fff'; mg.shadowBlur = 14; mg.fillStyle = '#fff'; mg.beginPath(); mg.arc(px, py, 5, 0, 7); mg.fill(); mg.restore(); });
+  };
+  edge(A.x + A.w, A.y + 90, B.x, B.y + 80); edge(A.x + A.w, A.y + 170, B.x, B.y + 200);
+  edge(B.x + B.w, B.y + 110, C.x, C.y + 120); edge(B.x + B.w, B.y + 230, C.x, C.y + 300);
+  // tokens: swatch, name, value, like a token file
+  card(A.x, A.y, A.w, A.h, AI1);
+  [['#9b8cff', 60, 40], ['#ff8a5c', 74, 34], ['#5ce1e6', 52, 46], ['#f4f1ea', 66, 30], ['#2d2e35', 58, 42], ['#e07fd0', 70, 36]].forEach(([c, k, v], i) => {
+    const yy = A.y + 56 + i * 30;
+    mg.fillStyle = c; mg.beginPath(); mg.roundRect(A.x + 20, yy, 18, 18, 5); mg.fill();
+    mg.fillStyle = '#8d8a9e'; mg.beginPath(); mg.roundRect(A.x + 50, yy + 5, k, 9, 4.5); mg.fill();
+    mg.fillStyle = '#4c4d57'; mg.beginPath(); mg.roundRect(A.x + 60 + k, yy + 5, v, 9, 4.5); mg.fill();
+  });
+  // components
+  card(B.x, B.y, B.w, B.h, AI2);
+  mg.fillStyle = grad(B.x + 20, 0, B.x + 150, 0); mg.beginPath(); mg.roundRect(B.x + 20, B.y + 58, 130, 38, 19); mg.fill();
+  mg.fillStyle = 'rgba(255,255,255,.9)'; mg.beginPath(); mg.roundRect(B.x + 50, B.y + 73, 70, 8, 4); mg.fill();
+  mg.strokeStyle = '#3d3e47'; mg.lineWidth = 2; mg.beginPath(); mg.roundRect(B.x + 20, B.y + 112, B.w - 40, 36, 10); mg.stroke();
+  mg.fillStyle = '#4c4d57'; mg.beginPath(); mg.roundRect(B.x + 34, B.y + 126, 80, 8, 4); mg.fill();
+  mg.fillStyle = AI3; mg.beginPath(); mg.roundRect(B.x + 20, B.y + 166, 56, 30, 15); mg.fill();
+  mg.fillStyle = '#0f1013'; mg.beginPath(); mg.arc(B.x + 61, B.y + 181, 11, 0, 7); mg.fill();
+  mg.fillStyle = '#24252b'; mg.beginPath(); mg.roundRect(B.x + 20, B.y + 212, B.w - 40, 58, 10); mg.fill();
+  mg.fillStyle = grad(B.x + 20, 0, B.x + 80, 0); mg.beginPath(); mg.roundRect(B.x + 30, B.y + 222, 38, 38, 8); mg.fill();
+  mg.fillStyle = '#5a5b66'; mg.beginPath(); mg.roundRect(B.x + 78, B.y + 230, 80, 8, 4); mg.fill(); mg.fillStyle = '#3e3f48'; mg.beginPath(); mg.roundRect(B.x + 78, B.y + 246, 56, 7, 3.5); mg.fill();
+  // screens assembled from them, with a generating shimmer
+  card(C.x, C.y, C.w, C.h, AI3);
+  [0, 1].forEach(k => {
+    const fx = C.x + 18 + k * 104, fy = C.y + 52, fw = 92, fh = 190;
+    mg.fillStyle = '#f4f1ea'; mg.beginPath(); mg.roundRect(fx, fy, fw, fh, 14); mg.fill();
+    mg.fillStyle = '#111'; mg.beginPath(); mg.roundRect(fx + fw / 2 - 14, fy + 7, 28, 7, 3.5); mg.fill();
+    mg.fillStyle = k ? '#e7e2f8' : '#ffe1d4'; mg.beginPath(); mg.roundRect(fx + 8, fy + 24, fw - 16, 52, 8); mg.fill();
+    [0, 1, 2].forEach(r => { mg.fillStyle = '#d8d4ca'; mg.beginPath(); mg.roundRect(fx + 8, fy + 86 + r * 22, fw - 16 - r * 12, 12, 6); mg.fill(); });
+    mg.fillStyle = grad(fx + 8, 0, fx + fw - 8, 0); mg.beginPath(); mg.roundRect(fx + 8, fy + fh - 36, fw - 16, 24, 12); mg.fill();
+  });
+  { const sx = C.x + 18 + ((t * .35) % 1.4 - .2) * 210;
+    mg.save(); mg.beginPath(); mg.roundRect(C.x + 18, C.y + 52, 196, 190, 14); mg.clip();
+    const sg = mg.createLinearGradient(sx - 40, 0, sx + 40, 0); sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(.5, 'rgba(255,255,255,.35)'); sg.addColorStop(1, 'rgba(255,255,255,0)');
+    mg.fillStyle = sg; mg.fillRect(sx - 40, C.y + 52, 80, 190); mg.restore(); }
+  // variants: three options, one picked
+  [0, 1, 2].forEach(k => {
+    const vx = C.x + 18 + k * 68, vy = C.y + 262;
+    mg.fillStyle = '#24252b'; mg.beginPath(); mg.roundRect(vx, vy, 60, 80, 10); mg.fill();
+    mg.fillStyle = [AI1, AI2, AI3][k]; mg.globalAlpha = .85; mg.beginPath(); mg.roundRect(vx + 8, vy + 8, 44, 28, 6); mg.fill(); mg.globalAlpha = 1;
+    mg.fillStyle = '#4c4d57'; mg.beginPath(); mg.roundRect(vx + 8, vy + 46, 40, 7, 3.5); mg.fill(); mg.beginPath(); mg.roundRect(vx + 8, vy + 60, 28, 7, 3.5); mg.fill();
+    if (k === 1){ mg.strokeStyle = grad(vx, vy, vx + 60, vy + 80); mg.lineWidth = 3; mg.beginPath(); mg.roundRect(vx - 3, vy - 3, 66, 86, 12); mg.stroke();
+      mg.fillStyle = '#fff'; mg.beginPath(); mg.arc(vx + 54, vy + 6, 11, 0, 7); mg.fill();
+      mg.strokeStyle = '#0f1013'; mg.lineWidth = 2.5; mg.beginPath(); mg.moveTo(vx + 49, vy + 6); mg.lineTo(vx + 53, vy + 10); mg.lineTo(vx + 59, vy + 2); mg.stroke(); }
+  });
+  mg.fillStyle = '#3a3b43'; mg.beginPath(); mg.roundRect(C.x + 18, C.y + 360, 120, 9, 4.5); mg.fill();
+  mg.fillStyle = '#2c2d34'; mg.beginPath(); mg.roundRect(C.x + 18, C.y + 378, 180, 8, 4); mg.fill();
+  // usage meter row: how much of the product is on the system
+  { const my = 660; mg.fillStyle = '#1a1b20'; mg.beginPath(); mg.roundRect(GX + 36, my, GW - 72, 150, 14); mg.fill(); mg.strokeStyle = '#2c2d34'; mg.lineWidth = 2; mg.stroke();
+    [[.92, AI1], [.78, AI2], [.64, AI3]].forEach(([f, c], i) => { const ry = my + 30 + i * 38;
+      mg.fillStyle = '#4c4d57'; mg.beginPath(); mg.roundRect(GX + 60, ry, 90, 9, 4.5); mg.fill();
+      mg.fillStyle = '#26272d'; mg.beginPath(); mg.roundRect(GX + 170, ry - 2, GW - 270, 14, 7); mg.fill();
+      mg.fillStyle = c; mg.beginPath(); mg.roundRect(GX + 170, ry - 2, (GW - 270) * f, 14, 7); mg.fill(); }); }
+  // the prompt: gradient-ringed input with a sparkle, suggestions under it
+  { const px = GX + 36, py = 62, pw = GW - 72, phh = 64;
+    mg.save(); mg.shadowColor = 'rgba(155,140,255,.45)'; mg.shadowBlur = 30;
+    mg.strokeStyle = grad(px, py, px + pw, py + phh); mg.lineWidth = 3; mg.beginPath(); mg.roundRect(px, py, pw, phh, 34); mg.stroke(); mg.restore();
+    mg.fillStyle = '#15161a'; mg.beginPath(); mg.roundRect(px + 2, py + 2, pw - 4, phh - 4, 32); mg.fill();
+    mg.save(); mg.translate(px + 40, py + phh / 2); mg.rotate(t * .6); mg.fillStyle = grad(-14, -14, 14, 14);
+    mg.beginPath(); for (let k = 0; k < 8; k++){ const r = k % 2 ? 5 : 16, a2 = k * Math.PI / 4; mg[k ? 'lineTo' : 'moveTo'](Math.cos(a2) * r, Math.sin(a2) * r); } mg.closePath(); mg.fill(); mg.restore();
+    let bx2 = px + 74; [9, 3, 7, 11, 5, 8].forEach(n => { mg.fillStyle = '#8d8a9e'; mg.beginPath(); mg.roundRect(bx2, py + phh / 2 - 5, n * 9, 10, 5); mg.fill(); bx2 += n * 9 + 10; });
+    mg.fillStyle = grad(px + pw - 56, py, px + pw - 12, py + phh); mg.beginPath(); mg.arc(px + pw - 36, py + phh / 2, 22, 0, 7); mg.fill();
+    mg.strokeStyle = '#fff'; mg.lineWidth = 3; mg.beginPath(); mg.moveTo(px + pw - 36, py + phh / 2 + 9); mg.lineTo(px + pw - 36, py + phh / 2 - 9); mg.moveTo(px + pw - 43, py + phh / 2 - 2); mg.lineTo(px + pw - 36, py + phh / 2 - 9); mg.lineTo(px + pw - 29, py + phh / 2 - 2); mg.stroke();
+    let cx3 = px + 6; [110, 150, 96].forEach(w => { mg.strokeStyle = '#2f3037'; mg.lineWidth = 2; mg.beginPath(); mg.roundRect(cx3, py + phh + 16, w, 30, 15); mg.stroke();
+      mg.fillStyle = '#55566a'; mg.beginPath(); mg.roundRect(cx3 + 16, py + phh + 27, w - 32, 8, 4); mg.fill(); cx3 += w + 12; }); }
+}
+// photography on the iPhone. Sample frames until the real photos are added: swap src for 'img/photo-1.webp' etc.
+const PHOTOS = [
+  { title: 'Photo 1', hue: [196, 32] }, { title: 'Photo 2', hue: [28, 210] }, { title: 'Photo 3', hue: [150, 40] },
+  { title: 'Photo 4', hue: [260, 18] }, { title: 'Photo 5', hue: [8, 190] }
+];
+PHOTOS.forEach((ph, i) => {
+  if (ph.src){ ph.im = new Image(); ph.im.src = ph.src; return; }
+  const c = document.createElement('canvas'); c.width = 600; c.height = 900; const x = c.getContext('2d');
+  const gr = x.createLinearGradient(0, 0, 0, 900); gr.addColorStop(0, `hsl(${ph.hue[0]} 35% 62%)`); gr.addColorStop(.62, `hsl(${ph.hue[0]} 28% 38%)`); gr.addColorStop(1, `hsl(${ph.hue[1]} 30% 18%)`);
+  x.fillStyle = gr; x.fillRect(0, 0, 600, 900);
+  x.fillStyle = `hsl(${ph.hue[1]} 40% 75% / .55)`; x.beginPath(); x.arc(420, 260, 70, 0, 7); x.fill();
+  x.fillStyle = `hsl(${ph.hue[0]} 30% 14% / .85)`; x.beginPath(); x.moveTo(0, 700); x.quadraticCurveTo(170, 560, 320, 650); x.quadraticCurveTo(470, 560, 600, 640); x.lineTo(600, 900); x.lineTo(0, 900); x.fill();
+  x.fillStyle = 'rgba(255,255,255,.85)'; x.font = '600 34px system-ui, -apple-system, sans-serif'; x.textAlign = 'center'; x.fillText(ph.title, 300, 820);
+  ph.im = c; ph.src = c.toDataURL('image/jpeg', .85);
+});
+let photoIx = 0;
+const lbImg = document.getElementById('lbImg'), lbT = document.getElementById('lbT'), lbD = document.getElementById('lbD');
+function showPhoto(i){
+  photoIx = (i + PHOTOS.length) % PHOTOS.length; const ph = PHOTOS[photoIx];
+  lbImg.src = ph.src; lbImg.alt = ph.title; lbT.textContent = ph.title;
+  lbD.innerHTML = PHOTOS.map((_, k) => `<i class="${k === photoIx ? 'on' : ''}"></i>`).join('');
+}
+if (lbImg){ document.getElementById('lbP').addEventListener('click', () => showPhoto(photoIx - 1)); document.getElementById('lbN').addEventListener('click', () => showPhoto(photoIx + 1)); showPhoto(0); }
+const HOT = [
+  { key: 'design', q: [qp(SCR_MON, SPLIT, 0), SCR_MON[1], SCR_MON[2], qp(SCR_MON, SPLIT, 1)], tip: 'Design systems for the AI era →' },
+  { key: 'design', q: [SCR_MON[0], qp(SCR_MON, SPLIT, 0), qp(SCR_MON, SPLIT, 1), SCR_MON[3]], tip: 'Design · selected work →' },
+  { key: 'architecture', q: [[1395,375],[1672,375],[1672,500],[1395,500]], tip: 'Architecture · coming soon' },
+  { key: 'about', q: SCR_LAP, tip: 'About me →' },
+  { key: 'artwork', q: PHONE, tip: 'Artwork · coming soon' },
+  { key: 'food', q: [[255,664],[432,664],[442,766],[244,766]], tip: 'Food · recipes →' },
+  { key: 'music', q: [[772,355],[1048,355],[1048,560],[772,560]], layer: 'me', tip: 'Music · play / pause' }
+];
+// spines along the book row, bottoms following the desk's slight slope
+const SPINES = BOOKS.map((b, i) => ({ i, x: SPINE_X[i] + .5, w: SPINE_X[i + 1] - SPINE_X[i] - 1, bot: SPINE_BOT, h: SPINE_BOT - SPINE_TOP }));
+SPINES.forEach(sp => HOT.push({ key: 'library', q: [[sp.x, SPINE_TOP - 14], [sp.x + sp.w, SPINE_TOP - 14], [sp.x + sp.w, sp.bot], [sp.x, sp.bot]], book: sp.i, tip: BOOKS[sp.i].t + ' · ' + BOOKS[sp.i].a }));
+let hot = null, hotTile = -1, navKey = null;
+const ACT = {
+  design: () => openSheet('design'),
+  architecture: () => openSheet('architecture'),
+  artwork: () => openSheet('artwork'),
+  library: i => { if (i !== undefined) showBook(i); openSheet('library'); },
+  food: () => openSheet('food'),
+  music: () => toggle(),
+  about: () => openSheet('about')
+};
+const roomBtns = [...document.querySelectorAll('.rooms button')];
+roomBtns.forEach(b => {
+  const k = b.dataset.key;
+  b.addEventListener('pointerenter', () => { navKey = k; });
+  b.addEventListener('pointerleave', () => { if (!openKey) navKey = null; });
+  b.addEventListener('focus', () => { navKey = k; });
+  b.addEventListener('blur', () => { if (!openKey) navKey = null; });
+  b.addEventListener('click', () => ACT[k]());
+});
+/* ---------- the sheet: one place every section opens ---------- */
+const sheet = document.getElementById('sheet'), sheetIn = document.getElementById('sheetIn'), shTitle = document.getElementById('shTitle'), shLbl = document.getElementById('shLbl');
+const panes = [...sheet.querySelectorAll('.pane')];
+const SECTIONS = panes.map(p => p.dataset.pane);
+// what each section is about in the room: the camera moves toward it, the screen grows from it
+const FOCUS = {
+  design: SCR_MON, about: SCR_LAP, artwork: PHONE,
+  architecture: [[1395,375],[1672,375],[1672,500],[1395,500]],
+  food: [[255,664],[432,664],[442,766],[244,766]],
+  library: [[SPINE_X[0], SPINE_TOP], [SPINE_X[8], SPINE_TOP], [SPINE_X[8], SPINE_BOT], [SPINE_X[0], SPINE_BOT]]
+};
+const ZOOM = { design: 1.55, about: 2.2, artwork: 2.6, architecture: 2.1, food: 2.2, library: 2.2 };
+let openKey = null, camGoal = 0, camK = 0, camKey = 'design', pushed = false, opener = null, outTimer = 0;
+let mode = 'screen';
+try { const m = localStorage.getItem('study-transition'); if (['camera', 'screen', 'fade'].includes(m)) mode = m; } catch {}
+const modeBtns = [...document.querySelectorAll('.mode button')];
+function setMode(m){ mode = m; document.body.dataset.mode = m; modeBtns.forEach(b => b.setAttribute('aria-checked', b.dataset.m === m)); try { localStorage.setItem('study-transition', m); } catch {} }
+modeBtns.forEach(b => b.addEventListener('click', () => setMode(b.dataset.m)));
+setMode(mode);
+function rectOf(key){
+  const Q = FOCUS[key]; let l = 1e9, t = 1e9, r = -1e9, b = -1e9;
+  Q.forEach(([x, y]) => { const X = bx + (x + roomX) * s, Y = by + (y + roomY) * s; l = Math.min(l, X); r = Math.max(r, X); t = Math.min(t, Y); b = Math.max(b, Y); });
+  return { l: Math.max(0, l), t: Math.max(0, t), r: Math.min(W, r), b: Math.min(H, b) };
+}
+const clipOf = R => `inset(${R.t}px ${W - R.r}px ${H - R.b}px ${R.l}px round 8px)`;
+function openSheet(key, instant){
+  if (!SECTIONS.includes(key) || key === openKey) return;
+  clearTimeout(outTimer);
+  const was = openKey; openKey = key; camKey = key; navKey = key;
+  panes.forEach(p => p.hidden = p.dataset.pane !== key);
+  const pn = panes.find(p => p.dataset.pane === key);
+  shTitle.textContent = pn.dataset.title; shLbl.textContent = pn.dataset.lbl;
+  if (!was) sheetIn.scrollTop = 0;
+  if (location.hash !== '#' + key){ location.hash = key; pushed = true; }
+  opener = opener || document.activeElement;
+  sheet.setAttribute('aria-hidden', 'false'); sheet.classList.remove('out');
+  document.body.classList.add('reading');
+  hot = null; tipEl.classList.remove('on'); cv.classList.remove('hot');
+  if (instant || calm){ camK = camGoal = mode === 'camera' ? 1 : 0; sheet.style.clipPath = ''; sheet.classList.add('vis', 'open'); document.getElementById('sheetX').focus(); return; }
+  camGoal = 1;
+  sheet.classList.add('vis');
+  if (mode === 'screen' && !was){
+    sheet.style.transition = 'none'; sheet.style.clipPath = clipOf(rectOf(key)); sheet.offsetWidth;
+    sheet.style.transition = 'clip-path .62s cubic-bezier(.65,0,.25,1)'; sheet.style.clipPath = 'inset(0px 0px 0px 0px round 0px)';
+  } else sheet.style.clipPath = '';
+  requestAnimationFrame(() => { sheet.classList.add('open'); document.getElementById('sheetX').focus({ preventScroll: true }); });
+}
+function closeSheet(){
+  if (!openKey) return;
+  const key = openKey; openKey = null; navKey = null; camGoal = 0;
+  sheet.classList.remove('open'); sheet.classList.add('out'); sheet.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('reading');
+  if (mode === 'screen' && !calm){ sheet.style.transition = 'clip-path .55s cubic-bezier(.65,0,.25,1)'; sheet.style.clipPath = clipOf(rectOf(key)); }
+  outTimer = setTimeout(() => { sheet.classList.remove('vis', 'out'); sheet.style.clipPath = ''; }, calm ? 0 : mode === 'camera' ? 420 : 600);
+  if (opener && opener.focus) opener.focus({ preventScroll: true }); opener = null;
+}
+function leave(){ if (pushed){ pushed = false; history.back(); } else { history.replaceState(null, '', location.pathname + location.search); closeSheet(); } }
+addEventListener('hashchange', () => { const k = location.hash.slice(1); if (SECTIONS.includes(k)) openSheet(k); else { pushed = false; closeSheet(); } });
+document.getElementById('sheetX').addEventListener('click', leave);
+document.getElementById('sheetBack').addEventListener('click', leave);
+addEventListener('keydown', e => {
+  if (!openKey) return;
+  if (e.key === 'Escape') leave();
+  else if (lbImg && openKey === 'artwork' && e.key === 'ArrowLeft') showPhoto(photoIx - 1);
+  else if (lbImg && openKey === 'artwork' && e.key === 'ArrowRight') showPhoto(photoIx + 1);
+});
+document.getElementById('copyMail').addEventListener('click', async e => {
+  try { await navigator.clipboard.writeText('ming@xiaomingstudio.com'); e.target.textContent = 'Copied'; } catch { e.target.textContent = 'ming@xiaomingstudio.com'; }
+  setTimeout(() => e.target.textContent = 'Copy email', 2200);
+});
+function syncNav(){ const k = hot && hot.key; roomBtns.forEach(b => { b.classList.toggle('hot', b.dataset.key === k); if (b.dataset.key === 'music') b.setAttribute('aria-current', playing); }); }
+
+function cover(Q, im, fx, fy, alpha){
+  if (!im || (im instanceof HTMLImageElement && !(im.complete && im.naturalWidth))) return false;
+  const ux = Q[1][0] - Q[0][0], uy = Q[1][1] - Q[0][1], vx = Q[3][0] - Q[0][0], vy = Q[3][1] - Q[0][1];
+  const asp = Math.hypot(ux, uy) / Math.hypot(vx, vy), iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height;
+  let sw = iw, sh = iw / asp; if (sh > ih){ sh = ih; sw = ih * asp; }
+  g.save(); quadPath(Q); g.clip(); g.globalAlpha = alpha;
+  g.transform(ux, uy, vx, vy, Q[0][0], Q[0][1]);
+  g.drawImage(im, (iw - sw) * fx, (ih - sh) * fy, sw, sh, 0, 0, 1, 1);
+  g.restore(); return true;
+}
+// glow: each screen eases toward lit when the pointer is on it
+const lit = new Map();
+function litOf(q){ return lit.get(q) || 0; }
+function drawScreens(t, dt){
+  ['design', 'about', 'architecture', 'artwork', 'library', 'food', 'music'].forEach(k => {
+    const goal = (hot && hot.key === k) || navKey === k ? 1 : 0, v = litOf(k);
+    lit.set(k, v + (goal - v) * Math.min(1, dt * 7));
+  });
+  // monitor: terminal and prototype, drawn once per change into its own canvas
+  renderMonitor(t);
+  cover(SCR_MON, monCv, 0, 0, 1);
+  // laptop
+  quadPath(LID); g.fillStyle = '#0c0c0e'; g.fill();
+  cover(SCR_LAP, pics['portrait-sm'], .5, .55, 1);
+  [SCR_MON, SCR_LAP].forEach(Q => sheen(Q));
+  screenLight(SCR_MON, 'design', null, v => cover(SCR_MON, monCv, 0, 0, v)); screenLight(SCR_LAP, 'about', null, v => cover(SCR_LAP, pics['portrait-sm'], .5, .55, v));
+}
+// screens sit a little dim at rest; on hover the panel itself switches up to full brightness
+function screenLight(Q, k, path, redraw){
+  const v = litOf(k);
+  // the panel turning up: the same picture again, brighter, faded in
+  if (redraw && v > .01){ g.save(); g.globalCompositeOperation = 'screen'; redraw(v * .55); g.restore(); }
+  (path || quadPath)(Q); g.fillStyle = `rgba(8,6,10,${.42 * (1 - v)})`; g.fill();
+  if (v < .01) return;
+  g.save(); g.globalCompositeOperation = 'lighter';
+
+  // emissive edge: a few pixels of light right at the glass, nothing thrown into the room
+  g.shadowColor = `rgba(225,230,255,${.55 * v})`; g.shadowBlur = 10; g.lineWidth = 1.2; g.strokeStyle = `rgba(255,255,255,${.25 * v})`;
+  (path || quadPath)(Q); g.stroke();
+  g.restore();
+}
+function sheen(Q){ quadPath(Q); const sh = g.createLinearGradient(Q[0][0], Q[0][1], Q[2][0], Q[2][1]); sh.addColorStop(0, 'rgba(255,220,180,.10)'); sh.addColorStop(.5, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,.16)'); g.fillStyle = sh; g.fill(); }
+// a body-shaped path: rounded rectangle mapped onto the phone's quad
+function phonePath(Q, r){
+  const ux = Q[1][0] - Q[0][0], uy = Q[1][1] - Q[0][1], vx = Q[3][0] - Q[0][0], vy = Q[3][1] - Q[0][1], w = Math.hypot(ux, uy), h = Math.hypot(vx, vy);
+  g.save(); g.transform(ux / w, uy / w, vx / h, vy / h, Q[0][0], Q[0][1]); g.beginPath(); g.roundRect(0, 0, w, h, r); g.restore();
+}
+function paintPhone(){
+  // screen: the current photo
+  g.save(); phonePath(SCR_PHO, 5.5); g.clip();
+  const ph = PHOTOS[photoIx], im = ph.im;
+  if (im){
+    const Q = SCR_PHO, ux = Q[1][0] - Q[0][0], uy = Q[1][1] - Q[0][1], vx = Q[3][0] - Q[0][0], vy = Q[3][1] - Q[0][1];
+    const iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height, asp = Math.hypot(ux, uy) / Math.hypot(vx, vy);
+    let sw = iw, sh = iw / asp; if (sh > ih){ sh = ih; sw = ih * asp; }
+    g.transform(ux, uy, vx, vy, Q[0][0], Q[0][1]); g.drawImage(im, (iw - sw) / 2, (ih - sh) / 2, sw, sh, 0, 0, 1, 1);
+  }
+  g.restore();
+  // dynamic island and a little glass reflection
+  const [ix, iy] = qp(SCR_PHO, .5, .045); g.fillStyle = '#050505'; g.beginPath(); g.ellipse(ix, iy, 4.5, 1.5, Math.atan2(PHONE[1][1] - PHONE[0][1], PHONE[1][0] - PHONE[0][0]), 0, 7); g.fill();
+  g.save(); phonePath(SCR_PHO, 5.5); g.clip(); const rf = g.createLinearGradient(SCR_PHO[0][0], SCR_PHO[0][1], SCR_PHO[2][0], SCR_PHO[2][1]);
+  rf.addColorStop(0, 'rgba(255,255,255,.16)'); rf.addColorStop(.35, 'rgba(255,255,255,0)'); g.fillStyle = rf; g.fillRect(PH_BOX[0], PH_BOX[1], PH_BOX[2], PH_BOX[3]); g.restore();
+}
+// the phone is static in the room; its picture only changes with the photo, so cache it
+const PH_BOX = [450, 650, 112, 66], PH_K = 3, phCv = document.createElement('canvas'); phCv.width = PH_BOX[2] * PH_K; phCv.height = PH_BOX[3] * PH_K;
+let phKey = -1;
+function drawPhone(){
+  if (phKey !== photoIx){
+    const keep = g; g = phCv.getContext('2d'); g.setTransform(PH_K, 0, 0, PH_K, -PH_BOX[0] * PH_K, -PH_BOX[1] * PH_K); g.clearRect(PH_BOX[0], PH_BOX[1], PH_BOX[2], PH_BOX[3]);
+    paintPhone(); g = keep; phKey = photoIx;
+  }
+  g.drawImage(phCv, PH_BOX[0], PH_BOX[1], PH_BOX[2], PH_BOX[3]);
+  screenLight(SCR_PHO, 'artwork', Q => phonePath(Q, 5.5));
+}
+// the hovered screen lights up and spills its light into the room
+function drawGlow(){
+  g.save(); g.globalCompositeOperation = 'lighter';
+  // warm pools of light for the things that aren't screens
+  const av = litOf('architecture'); if (av > .01){ glow(1532, 440, 190, 'rgba(255,214,160,A)', .42 * av); glow(1532, 500, 160, 'rgba(255,214,160,A)', .2 * av); }
+  const lv = litOf('library'); if (lv > .01){ glow(1602, 600, 170, 'rgba(255,205,140,A)', .38 * lv); }
+  const fv = litOf('food'); if (fv > .01){ glow(342, 712, 140, 'rgba(255,205,140,A)', .36 * fv); }
+  g.restore();
+}
+// books: each spine is painted once, at 4x, with cloth or paper grain, a rounded-spine light,
+// foil or printed titles and a little wear, then toned to the room's warm light. Per frame they are only blitted.
+const BK = 4, STYLE = ['cloth', 'paper', 'cloth', 'paper', 'paper', 'cloth', 'leather', 'paper'];
+const SERIF = '"New York", ui-serif, "Iowan Old Style", Georgia, serif', SANS = 'system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif';
+const spineArt = [];
+const rand = (seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647)(7);
+function paintSpine(sp){
+  const b = BOOKS[sp.i], st = STYLE[sp.i % STYLE.length], W = Math.round(sp.w * BK), H = Math.round(sp.h * BK);
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  x.fillStyle = b.c; x.fillRect(0, 0, W, H);
+  // grain
+  const id = x.getImageData(0, 0, W, H), d = id.data, amp = st === 'cloth' ? 22 : st === 'leather' ? 16 : 7;
+  for (let yy = 0; yy < H; yy++) for (let xx = 0; xx < W; xx++){
+    const k = (yy * W + xx) * 4, weave = st === 'cloth' ? ((xx + yy) % 3 === 0 ? 6 : 0) - ((xx - yy + 999) % 4 === 0 ? 5 : 0) : 0, n = (rand() - .5) * amp + weave;
+    d[k] += n; d[k + 1] += n; d[k + 2] += n;
+  }
+  x.putImageData(id, 0, 0);
+  // printed blocks and bands
+  if (st === 'paper'){ x.fillStyle = b.fg; x.globalAlpha = .9; x.fillRect(0, H * .82, W, H * .18); x.globalAlpha = 1;
+    x.fillStyle = b.c; x.beginPath(); x.arc(W / 2, H * .91, W * .16, 0, 7); x.fill(); }
+  if (st === 'cloth'){ x.fillStyle = '#d6b36a'; [[.035, 3], [.06, 1.5], [.94, 1.5], [.965, 3]].forEach(([f, t]) => x.fillRect(W * .08, H * f, W * .84, t)); }
+  if (st === 'leather'){ [.12, .24, .76, .88].forEach(f => { x.fillStyle = 'rgba(0,0,0,.35)'; x.fillRect(0, H * f + 4, W, 5); x.fillStyle = 'rgba(255,240,210,.22)'; x.fillRect(0, H * f, W, 4); }); }
+  // title (and a short author line) down the spine
+  const foil = st === 'cloth' || st === 'leather' ? '#e2c27c' : b.fg;
+  x.save(); x.translate(W / 2, st === 'leather' ? H * .3 : H * .1); x.rotate(Math.PI / 2);
+  const fs = Math.min(W * .42, 40); x.font = `${st === 'paper' ? 600 : 500} ${fs}px ${st === 'paper' ? SANS : SERIF}`; x.textBaseline = 'middle';
+  let t = st === 'paper' ? b.t.toUpperCase() : b.t; const room = (st === 'leather' ? H * .44 : H * .62);
+  if (st === 'paper') x.letterSpacing = '2px';
+  while (x.measureText(t).width > room && t.length > 3) t = t.slice(0, -2).trimEnd() + '…';
+  x.fillStyle = foil; x.fillText(t, 0, 0);
+  x.font = `500 ${fs * .55}px ${SANS}`; x.globalAlpha = .75; const au = b.a.split(',')[0].split(' ').slice(-1)[0];
+  x.fillText(au.toUpperCase(), (st === 'leather' ? H * .5 : H * .66), 0); x.restore(); x.globalAlpha = 1;
+  // round spine: dark edges, a soft highlight a third of the way across
+  x.globalCompositeOperation = 'source-atop';
+  const sh = x.createLinearGradient(0, 0, W, 0);
+  sh.addColorStop(0, 'rgba(0,0,0,.55)'); sh.addColorStop(.1, 'rgba(0,0,0,.12)'); sh.addColorStop(.32, 'rgba(255,248,235,.16)');
+  sh.addColorStop(.5, 'rgba(255,248,235,.04)'); sh.addColorStop(.82, 'rgba(0,0,0,.22)'); sh.addColorStop(1, 'rgba(0,0,0,.6)');
+  x.fillStyle = sh; x.fillRect(0, 0, W, H);
+  // the room's light: warm, falling off downwards, brighter towards the lantern on the right
+  x.globalCompositeOperation = 'multiply'; x.fillStyle = 'rgb(214,186,152)'; x.fillRect(0, 0, W, H);
+  x.globalCompositeOperation = 'source-atop';
+  const vg = x.createLinearGradient(0, 0, 0, H); vg.addColorStop(0, 'rgba(255,200,140,.10)'); vg.addColorStop(.6, 'rgba(0,0,0,.05)'); vg.addColorStop(1, 'rgba(0,0,0,.35)');
+  x.fillStyle = vg; x.fillRect(0, 0, W, H);
+  // worn head and corners
+  x.fillStyle = 'rgba(0,0,0,.45)'; x.fillRect(0, 0, W, 3);
+  x.fillStyle = 'rgba(255,240,215,.18)'; for (let k = 0; k < 14; k++){ const yy = rand() < .5 ? rand() * H * .08 : H - rand() * H * .06; x.fillRect(rand() < .5 ? 1 : W - 4, yy, 3, 2 + rand() * 6); }
+  return c;
+}
+function drawBooks(){
+  if (!spineArt.length) SPINES.forEach(sp => { spineArt[sp.i] = paintSpine(sp); });
+  SPINES.forEach(sp => g.drawImage(spineArt[sp.i], sp.x, SPINE_TOP, sp.w, sp.h));
+  const h = hot && hot.book !== undefined ? SPINES[hot.book] : null;
+  if (h){ g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = 'rgba(255,215,160,.28)'; g.fillRect(h.x, SPINE_TOP - 13, h.w, h.h + 13); g.restore(); }
+}
+function inQuad(Q, x, y){
+  let inside = false;
+  for (let i = 0, j = 3; i < 4; j = i++){
+    const [xi, yi] = Q[i], [xj, yj] = Q[j];
+    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+const tipEl = document.getElementById('tip');
+// hotspots live on the room layer, so undo the room's drift before testing
+function pick(e){
+  const px = (e.clientX - curX) / s, py = (e.clientY - curY) / s;
+  // nearest layer first: the person sits in front of everything
+  return HOT.find(h => h.layer === 'me' && inQuad(h.q, px - meX, py - meY)) || HOT.find(h => h.layer !== 'me' && inQuad(h.q, px - roomX, py - roomY)) || null;
+}
+cv.addEventListener('pointermove', e => {
+  hot = pick(e); shelfHover = !!(hot && hot.book !== undefined); cv.classList.toggle('hot', !!hot); syncNav();
+
+  tipEl.classList.toggle('on', !!hot);
+  if (hot){ tipEl.textContent = hot.tip; tipEl.style.left = Math.max(8, Math.min(innerWidth - tipEl.offsetWidth - 8, e.clientX + 14)) + 'px'; tipEl.style.top = (e.clientY + 16) + 'px'; }
+});
+cv.addEventListener('pointerleave', () => { hot = null; hotTile = -1; syncNav(); shelfHover = false; tipEl.classList.remove('on'); });
+cv.addEventListener('click', e => { const h = pick(e); if (!h) return; ACT[h.key](h.book); });
+
+const ready = im => im.complete && im.naturalWidth;
+let lastPaint = 0;
+function busy(t){ return Math.abs(camK - camGoal) > .002 || (openKey && mode === 'camera') || t - lastMove < 1.5 || playing || navKey || hot || [...lit.values()].some(v => v > .01 && v < .99) || t < 12; }
+function draw(now){
+  if (document.hidden){ requestAnimationFrame(draw); return; }
+  // fully covered by the sheet: nothing of the room is seen, so don't paint it
+  if (openKey && mode !== 'camera' && Math.abs(camK - camGoal) < .002 && sheet.classList.contains('open')){ requestAnimationFrame(draw); return; }
+  if (!busy(now / 1000) && now - lastPaint < 31){ requestAnimationFrame(draw); return; }
+  lastPaint = now;
+  const t = now / 1000, dt = Math.min(.05, t - (draw.last || t)); draw.last = t; draw.n = (draw.n || 0) + 1;
+  if (ac && playing){
+    an.getByteFrequencyData(freq); let sum = 0; for (let i = 1; i < 10; i++) sum += freq[i];
+    level += (sum / 9 / 255 - level) * .3;
+    while (visQ.length && visQ[0] <= ac.currentTime){ visQ.shift(); kickGlow = 1; }
+    const e = ac.currentTime - startT; clock.textContent = String(Math.floor(e / 60)).padStart(2, '0') + ':' + String(Math.floor(e % 60)).padStart(2, '0');
+  } else level *= .92;
+  kickGlow *= .9; flick += ((.93 + Math.random() * .07) - flick) * .15;
+  camK += (camGoal - camK) * Math.min(1, dt * (camGoal ? 3.2 : 4.5)); if (Math.abs(camGoal - camK) < .002) camK = camGoal;
+
+  // camera: follows the pointer; with no pointer for a while it drifts slowly on its own
+  let gx = tx, gy = ty;
+  if (t - lastMove > 4){ gx = Math.sin(t * .21) * .7; gy = Math.sin(t * .15 + 1) * .5; }
+  if (calm){ gx = 0; gy = 0; }
+  cx += (gx - cx) * .035; cy += (gy - cy) * .035;
+  roomX = -cx * DEPTH.room[0]; roomY = -cy * DEPTH.room[1];
+  meX = -cx * DEPTH.me[0]; meY = -cy * DEPTH.me[1];
+
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.fillStyle = '#1a130e'; g.fillRect(0, 0, W, H);
+  if (tall && ready(L_OUT)){ if (!backdrop) backdrop = makeBackdrop(); g.drawImage(backdrop, 0, 0, W, H); }
+  // the camera: in 'camera' mode it eases toward the open section's object
+  const e = camK * camK * (3 - 2 * camK), zoomOn = mode === 'camera' ? e : 0;
+  let S = s, BX = bx, BY = by;
+  if (zoomOn > 0){
+    const Q = FOCUS[camKey], fx = Q.reduce((a, p) => a + p[0], 0) / 4, fy = Q.reduce((a, p) => a + p[1], 0) / 4;
+    const Z = 1 + (ZOOM[camKey] * (tall ? .8 : 1) - 1) * zoomOn; S = s * Z;
+    BX = bx + (W / 2 - fx * S - bx) * zoomOn; BY = by + (H * (tall ? .17 : .2) - fy * S - by) * zoomOn;
+    BX = bx + ((W / 2 - fx * S) - bx) * zoomOn; BY = by + ((H * (tall ? .17 : .2) - fy * S) - by) * zoomOn;
+  }
+  curX = BX; curY = BY;
+  const base = (ox, oy) => g.setTransform(dpr * S, 0, 0, dpr * S, dpr * (BX + ox * S), dpr * (BY + oy * S));
+
+  // 1. outside: still
+  base(0, 0);
+  if (ready(L_OUT)) g.drawImage(L_OUT, 0, 0);
+
+  // 2. room layer and everything that sits on it
+  base(roomX, roomY);
+  // rain on the glass plane (the room's opaque parts cover it)
+  g.save(); g.beginPath(); g.rect(GLASS[0], GLASS[1], GLASS[2] - GLASS[0], GLASS[3] - GLASS[1]); g.clip(); g.lineCap = 'round';
+  streaks.forEach(d => {
+    if (!calm){ d.y += d.v * dt; d.x -= d.v * dt * .04; if (d.y > GLASS[3] + 30){ d.y = rnd(-60, -10); d.x = rnd(GLASS[0], GLASS[2] + 30); } }
+    g.strokeStyle = `rgba(225,238,235,${d.a})`; g.lineWidth = 1.2;
+    g.beginPath(); g.moveTo(d.x, d.y); g.lineTo(d.x + d.l * .04, d.y - d.l); g.stroke();
+  });
+  drips.forEach(d => {
+    if (!calm){ if (d.wait > 0) d.wait -= dt; else { d.v += 55 * dt; d.y += d.v * dt; if (d.y > GLASS[3]){ d.y = rnd(0, 300); d.x = rnd(30, 1740); d.v = 0; d.wait = rnd(2, 9); } } }
+    if (d.v > 0){ g.strokeStyle = 'rgba(230,242,240,.13)'; g.lineWidth = d.r * .9; g.beginPath(); g.moveTo(d.x, d.y); g.lineTo(d.x, d.y - Math.min(60, d.v * .6)); g.stroke(); }
+    g.fillStyle = 'rgba(240,248,246,.32)'; g.beginPath(); g.arc(d.x, d.y, d.r, 0, 7); g.fill();
+  });
+  g.restore();
+  if (ready(L_ROOM)) g.drawImage(L_ROOM, 0, 0);
+  drawScreens(t, dt);
+  drawPhone();
+  drawBooks();
+  // light
+  g.save(); g.globalCompositeOperation = 'lighter';
+  const Lv = .5 * flick + level * .35 + kickGlow * .12;
+  glow(LAMP[0], LAMP[1], 105, 'rgba(255,190,110,A)', Lv * .5);
+  glow(300, 640, 260, 'rgba(255,170,90,A)', Lv * .14);
+  glow(LANTERN[0], LANTERN[1], 70 + level * 30, 'rgba(255,180,100,A)', .28 + .1 * Math.sin(t * 1.3) + level * .3);
+  g.restore();
+  // steam from the mug
+  if (!calm){
+    wisps.forEach((w, k) => {
+      w.p = (w.p + dt * .14) % 1;
+      const a = Math.sin(w.p * Math.PI) * .16, y0 = MUG[1] - w.p * 110, x0 = MUG[0] + w.o + Math.sin(t * 1.4 + k) * 7 * w.p, r = 7 - w.p * 2;
+      g.globalAlpha = a;
+      for (let j = 0; j < 6; j++){ const u = j / 5, xx = x0 + Math.sin(u * 3 + k) * 6, yy = y0 + 28 - u * 28; g.drawImage(puff, xx - r, yy - r, r * 2, r * 2); }
+    });
+    g.globalAlpha = 1;
+  }
+  drawGlow();
+  // 3. her and the chair, nearest to us, drift the most
+  base(meX, meY);
+  if (ready(L_ME)){ const w = L_ME.naturalWidth * ME_SX; g.drawImage(L_ME, ME_CX - (ME_CX - ME_AT[0]) * ME_SX, ME_AT[1], w, L_ME.naturalHeight); }
+  { const mv = Math.max(litOf('music'), playing ? .35 + level * .9 : 0);
+    if (mv > .01){ g.save(); g.globalCompositeOperation = 'lighter';
+      glow(805, 478, 78, 'rgba(255,200,140,A)', .32 * mv); glow(1020, 478, 76, 'rgba(255,200,140,A)', .32 * mv); glow(910, 372, 95, 'rgba(255,200,140,A)', .16 * mv);
+      g.restore(); } }
+
+  if (tall){ g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const top = BY + 40 * S, bot = BY + IH * S - 30 * S;
+    let gr = g.createLinearGradient(0, BY + 2, 0, BY + 150); gr.addColorStop(0, 'rgba(26,19,14,1)'); gr.addColorStop(.45, 'rgba(26,19,14,.55)'); gr.addColorStop(1, 'rgba(26,19,14,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, BY + 150);
+    gr = g.createLinearGradient(0, bot - 30, 0, bot + 30); gr.addColorStop(0, 'rgba(26,19,14,0)'); gr.addColorStop(1, 'rgba(26,19,14,1)'); g.fillStyle = gr; g.fillRect(0, bot - 30, W, H); }
+  // vignette
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const vg = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .4, W / 2, H / 2, Math.max(W, H) * .8);
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.35)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
+  if (e > .001){ g.fillStyle = `rgba(14,10,7,${(mode === 'camera' ? .38 : .6) * e})`; g.fillRect(0, 0, W, H); }
+  requestAnimationFrame(draw);
+}
+resize();
+paintCaseArt();
+requestAnimationFrame(draw);
+if (SECTIONS.includes(location.hash.slice(1))) openSheet(location.hash.slice(1), true);
+}
+</script>
+</body>
+</html>

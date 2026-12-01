@@ -73,10 +73,6 @@ button.ghost:hover{background:#ffffff22}
 .steps button{min-height:44px;background:#ffffff12;color:var(--ink);box-shadow:none;padding:0 16px;font-size:14px}
 canvas.hot{cursor:pointer}
 /* ---------- one sheet for every section ---------- */
-.mode{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:13px;color:var(--mute);padding:2px 4px 0}
-.mode span{margin-right:6px}
-.mode button{min-height:32px;padding:0 12px;font:500 13px var(--sans);background:transparent;color:var(--mute);border:1px solid #ffffff22;box-shadow:none}
-.mode button[aria-checked=true]{background:var(--cream);color:var(--wood);border-color:var(--cream)}
 .sheet{position:fixed;inset:0;z-index:6;visibility:hidden;pointer-events:none}
 .sheet.vis{visibility:visible;pointer-events:auto}
 .sheet-in{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
@@ -281,10 +277,6 @@ body[data-mode=fade] .sheet-in{padding-top:6vh}
         <a href="mailto:ming@xiaomingstudio.com">Email <small>ming@xiaomingstudio.com</small></a>
         <a href="https://www.linkedin.com/">LinkedIn</a>
       </nav>
-      <div class="mode" role="radiogroup" aria-label="Transition to try">
-        <span>Transition</span>
-        <button type="button" role="radio" data-m="camera">Camera</button><button type="button" role="radio" data-m="screen">Screen</button><button type="button" role="radio" data-m="fade">Fade</button>
-      </div>
     </div>
   </div>
 </div>
@@ -894,12 +886,8 @@ const FOCUS = {
 };
 const ZOOM = { design: 1.55, about: 2.2, artwork: 2.6, architecture: 2.1, food: 2.2, library: 2.2 };
 let openKey = null, camGoal = 0, camK = 0, camKey = 'design', pushed = false, opener = null, outTimer = 0;
-let mode = 'screen';
-try { const m = localStorage.getItem('study-transition'); if (['camera', 'screen', 'fade'].includes(m)) mode = m; } catch {}
-const modeBtns = [...document.querySelectorAll('.mode button')];
-function setMode(m){ mode = m; document.body.dataset.mode = m; modeBtns.forEach(b => b.setAttribute('aria-checked', b.dataset.m === m)); try { localStorage.setItem('study-transition', m); } catch {} }
-modeBtns.forEach(b => b.addEventListener('click', () => setMode(b.dataset.m)));
-setMode(mode);
+const mode = 'screen';
+document.body.dataset.mode = mode;
 function rectOf(key){
   const Q = FOCUS[key]; let l = 1e9, t = 1e9, r = -1e9, b = -1e9;
   Q.forEach(([x, y]) => { const X = bx + (x + roomX) * s, Y = by + (y + roomY) * s; l = Math.min(l, X); r = Math.max(r, X); t = Math.min(t, Y); b = Math.max(b, Y); });

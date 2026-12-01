@@ -97,6 +97,7 @@ canvas.hot{cursor:pointer}
 .p-bring h4{font:400 22px/1.25 var(--serif);color:var(--cream);margin:0 0 8px}
 .p-bring p{margin:0;color:#e6dccb;font-size:16px;line-height:1.6}
 @media(max-width:720px){.p-bring{grid-template-columns:minmax(0,1fr)}}
+.p-food{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0 40px}.p-food figure{margin:0;border-radius:6px;overflow:hidden;background:#1a1410}.p-food img{display:block;width:100%;height:100%;object-fit:cover}.p-food .wide{grid-column:1/-1}
 .p-soon{padding:24px 0 40px;max-width:32em}.p-soon .p-lbl{color:#ffc98a;margin:0 0 14px}
 .p-chg{list-style:none;padding:0;margin:0;counter-reset:c}
 .p-chg li{counter-increment:c;display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 12px;padding:18px 0;border-top:1px solid #ffffff1c}
@@ -270,8 +271,9 @@ body[data-mode=fade] .sheet-in{padding-top:6vh}
       <button type="button" data-key="architecture"><small>02</small><span>Architecture</span><em>coming soon</em></button>
       <button type="button" data-key="artwork"><small>03</small><span>Artwork</span><em>coming soon</em></button>
       <button type="button" data-key="library"><small>04</small><span>Library</span><em>the books</em></button>
-      <button type="button" data-key="music"><small>05</small><span>Music</span><em>the headphones</em></button>
-      <button type="button" data-key="about"><small>06</small><span>About</span><em>the laptop</em></button>
+      <button type="button" data-key="food"><small>05</small><span>Food</span><em>the plate</em></button>
+      <button type="button" data-key="music"><small>06</small><span>Music</span><em>the headphones</em></button>
+      <button type="button" data-key="about"><small>07</small><span>About</span><em>the laptop</em></button>
     </nav>
     <div class="card">
       <div class="deck">
@@ -357,7 +359,16 @@ body[data-mode=fade] .sheet-in{padding-top:6vh}
   
     </div>
 
-    <div class="pane" data-pane="about" data-title="About" data-lbl="06 · the laptop" hidden>
+    <div class="pane" data-pane="food" data-title="Food" data-lbl="05 · the plate" hidden>
+      <p class="p-lede">What's for dinner. A few plates worth remembering.</p>
+      <div class="p-food">
+        <figure><img src="img/food-1.webp" alt="Crispy potatoes and mushrooms under a tangle of shoestring fries" loading="lazy" width="768" height="1024"></figure>
+        <figure><img src="img/food-2.webp" alt="A cast-iron dry pot, still steaming, topped with cilantro" loading="lazy" width="768" height="1024"></figure>
+        <figure class="wide"><img src="img/food-3.webp" alt="Pork belly fanned around two green peppers on a tabletop grill" loading="lazy" width="1024" height="768"></figure>
+      </div>
+    </div>
+
+    <div class="pane" data-pane="about" data-title="About" data-lbl="07 · the laptop" hidden>
       <p class="p-lede">Fifteen years of design, at companies big and small. Seven of them leading people, all of them hands-on. I like the early part best: finding what people actually need, and building it. Lately, with AI.</p>
       <p class="p-lbl">How I lead</p>
       <div class="p-three">
@@ -780,12 +791,14 @@ function showPhoto(i){
   lbD.innerHTML = PHOTOS.map((_, k) => `<i class="${k === photoIx ? 'on' : ''}"></i>`).join('');
 }
 if (lbImg){ document.getElementById('lbP').addEventListener('click', () => showPhoto(photoIx - 1)); document.getElementById('lbN').addEventListener('click', () => showPhoto(photoIx + 1)); showPhoto(0); }
+const PLATE = [[255,664],[432,664],[442,766],[244,766]];
 const HOT = [
   { key: 'design', q: [qp(SCR_MON, SPLIT, 0), SCR_MON[1], SCR_MON[2], qp(SCR_MON, SPLIT, 1)], tip: 'Design systems for the AI era →' },
   { key: 'design', q: [SCR_MON[0], qp(SCR_MON, SPLIT, 0), qp(SCR_MON, SPLIT, 1), SCR_MON[3]], tip: 'Design · selected work →' },
   { key: 'architecture', q: [[1395,375],[1672,375],[1672,500],[1395,500]], tip: 'Architecture · coming soon' },
   { key: 'about', q: SCR_LAP, tip: 'About me →' },
   { key: 'artwork', q: PHONE, tip: 'Artwork · coming soon' },
+  { key: 'food', q: PLATE, tip: 'Food →' },
   { key: 'music', q: [[772,355],[1048,355],[1048,560],[772,560]], layer: 'me', tip: 'Music · play / pause' }
 ];
 // spines along the book row, bottoms following the desk's slight slope
@@ -796,6 +809,7 @@ const ACT = {
   design: () => openSheet('design'),
   architecture: () => openSheet('architecture'),
   artwork: () => openSheet('artwork'),
+  food: () => openSheet('food'),
   library: i => { if (i !== undefined) showBook(i); openSheet('library'); },
   music: () => toggle(),
   about: () => openSheet('about')
@@ -815,11 +829,11 @@ const panes = [...sheet.querySelectorAll('.pane')];
 const SECTIONS = panes.map(p => p.dataset.pane);
 // what each section is about in the room: the camera moves toward it, the screen grows from it
 const FOCUS = {
-  design: SCR_MON, about: SCR_LAP, artwork: PHONE,
+  design: SCR_MON, about: SCR_LAP, artwork: PHONE, food: PLATE,
   architecture: [[1395,375],[1672,375],[1672,500],[1395,500]],
   library: [[SPINE_X[0], SPINE_TOP], [SPINE_X[8], SPINE_TOP], [SPINE_X[8], SPINE_BOT], [SPINE_X[0], SPINE_BOT]]
 };
-const ZOOM = { design: 1.55, about: 2.2, artwork: 2.6, architecture: 2.1, library: 2.2 };
+const ZOOM = { design: 1.55, about: 2.2, artwork: 2.6, architecture: 2.1, food: 2.2, library: 2.2 };
 let openKey = null, camGoal = 0, camK = 0, camKey = 'design', pushed = false, opener = null, outTimer = 0;
 const mode = 'screen';
 document.body.dataset.mode = mode;
@@ -890,7 +904,7 @@ function cover(Q, im, fx, fy, alpha){
 const lit = new Map();
 function litOf(q){ return lit.get(q) || 0; }
 function drawScreens(t, dt){
-  ['design', 'about', 'architecture', 'artwork', 'library', 'music'].forEach(k => {
+  ['design', 'about', 'architecture', 'artwork', 'library', 'food', 'music'].forEach(k => {
     const goal = (hot && hot.key === k) || navKey === k ? 1 : 0, v = litOf(k);
     lit.set(k, v + (goal - v) * Math.min(1, dt * 7));
   });
@@ -955,6 +969,7 @@ function drawGlow(){
   g.save(); g.globalCompositeOperation = 'lighter';
   // warm pools of light for the things that aren't screens
   const av = litOf('architecture'); if (av > .01){ glow(1532, 440, 190, 'rgba(255,214,160,A)', .42 * av); glow(1532, 500, 160, 'rgba(255,214,160,A)', .2 * av); }
+  const fv = litOf('food'); if (fv > .01){ glow(342, 712, 140, 'rgba(255,205,140,A)', .36 * fv); }
   const lv = litOf('library'); if (lv > .01){ glow(1602, 600, 170, 'rgba(255,205,140,A)', .38 * lv); }
   g.restore();
 }

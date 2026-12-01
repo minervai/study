@@ -187,6 +187,16 @@ body.reading .ui>*{pointer-events:none}
 .p-it p{color:#e6dccb;margin:0 0 10px;font-size:16px}
 .p-it .p-role{font-size:14px;color:var(--dim,#9c8f7c)}
 @media(max-width:820px){.p-item{grid-template-columns:minmax(0,1fr);gap:18px}.p-fr{flex-direction:column;align-items:flex-start;padding:18px}.p-case.feat .p-cb{padding:6px 18px 28px}}
+/* scope of work: the portfolio pages, wider than the paper so the text reads */
+.sheet-in{overflow-x:hidden}
+.p-pages{display:flex;flex-direction:column;gap:40px;margin:18px 0 0}
+.p-page{margin:0;position:relative;left:50%;transform:translateX(-50%);width:min(1480px,calc(100vw - 48px))}
+.p-page a{display:block;border-radius:12px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5);background:#fdfcf8}
+.p-page img{display:block;width:100%;height:auto}
+.p-page a:focus-visible{outline:2px solid var(--cream);outline-offset:4px}
+.p-page figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-size:14px;color:var(--mute)}
+.p-page figcaption span{color:var(--dim,#9c8f7c);white-space:nowrap}
+@media(max-width:720px){.p-page{width:calc(100vw - 24px)}.p-pages{gap:28px}}
 /* camera: the room moves in behind, the paper rises in front of it */
 body[data-mode=camera] .sheet-in{padding-top:36vh}
 body[data-mode=camera] .paper{transform:translateY(70px);opacity:0;transition:transform .65s cubic-bezier(.2,.8,.2,1) .28s,opacity .45s .28s}
@@ -260,9 +270,8 @@ body[data-mode=fade] .sheet-in{padding-top:6vh}
       <button type="button" data-key="architecture"><small>02</small><span>Architecture</span><em>coming soon</em></button>
       <button type="button" data-key="artwork"><small>03</small><span>Artwork</span><em>coming soon</em></button>
       <button type="button" data-key="library"><small>04</small><span>Library</span><em>the books</em></button>
-      <button type="button" data-key="food"><small>05</small><span>Food</span><em>the cookies</em></button>
-      <button type="button" data-key="music"><small>06</small><span>Music</span><em>the headphones</em></button>
-      <button type="button" data-key="about"><small>07</small><span>About</span><em>the laptop</em></button>
+      <button type="button" data-key="music"><small>05</small><span>Music</span><em>the headphones</em></button>
+      <button type="button" data-key="about"><small>06</small><span>About</span><em>the laptop</em></button>
     </nav>
     <div class="card">
       <div class="deck">
@@ -319,36 +328,15 @@ body[data-mode=fade] .sheet-in{padding-top:6vh}
       <p class="p-body">Designer-authored style PRs, once engineering is ready, and a baseline measured from day one on the next team that adopts this.</p>
         </div></details>
       <h3 class="p-h">Scope of work</h3>
-      <p class="p-note">Before 18Birdies: news, social, and a fitness wearable built from zero.</p>
-      <div class="p-scope">
-        <article class="p-item">
-          <figure class="p-full"><img src="img/foundation.webp" alt="Design Foundation" loading="lazy"></figure>
-          <div class="p-it"><p class="p-co">NewsBreak</p><h4>Design Foundation</h4><p class="p-role">Design leadership</p><p class="p-out">350+ handcrafted icons and 70+ components, in the most significant update to NewsBreak’s design language.</p><p>I led engineering and design teams to build the product's design system: semantic colors, over 350 handcrafted icons, typography styles and more than 70 components, with accessibility labels and guidance built in.</p></div>
-        </article>
-        <article class="p-item">
-          <figure class="p-full"><img src="img/newsbreak.webp" alt="AI-driven local communities to stay informed and connected" loading="lazy"></figure>
-          <div class="p-it"><p class="p-co">NewsBreak</p><h4>AI-driven local communities to stay informed and connected</h4><p class="p-role">Design strategist · Leadership</p><p class="p-tag">iF Design Award 2022</p><p>NewsBreak is the largest local information platform in the US. I set the strategy and vision for the next creator and news experience, worked with leadership on how the org was shaped, and led the Flagship, Growth and Creator Platform teams.</p></div>
-        </article>
-        <article class="p-item">
-          <figure class="p-full"><img src="img/publisher.webp" alt="A publisher platform with AI-assisted writing" loading="lazy"></figure>
-          <div class="p-it"><p class="p-co">NewsBreak</p><h4>A publisher platform with AI-assisted writing</h4><p class="p-role">Design strategy · Execution</p><p>AI tools let publishers generate content from prompts and ideas and tune their writing to the tone they want: topic suggestions with linked sources, an inline AI toolbar, and outline-first drafting with Replace, Insert, Rewrite and Continue writing.</p></div>
-        </article>
-        <article class="p-item">
-          <figure class="p-full"><img src="img/li-notify.webp" alt="The notification platform, and the T.R.A.P. test" loading="lazy"></figure>
-          <div class="p-it"><p class="p-co">LinkedIn</p><h4>The notification platform, and the T.R.A.P. test</h4><p class="p-role">Design strategy · Cross-team</p><p>In 2018 it took two months to work with the Premium and Learning teams just to tell members about free courses. That led to a platform that lets teams across LinkedIn reach members through in-app, push and email, with guidance built in. To keep every notification worth receiving we wrote <b>T.R.A.P.</b>: Timely, Relevant, Actionable, Purposeful.</p></div>
-        </article>
-        <article class="p-item">
-          <figure class="p-full"><img src="img/li-system.webp" alt="A warmer, more welcoming design system" loading="lazy"></figure>
-          <div class="p-it"><p class="p-co">LinkedIn</p><h4>A warmer, more welcoming design system</h4><p class="p-role">Design system · Visual design</p><p>Part of the tiger team that co-led LinkedIn's new look from 2019: a warmer palette, softer shapes, less of the old blue so blue clearly means action, more whitespace, and text scaling, bigger touch targets and stronger contrast.</p></div>
-        </article>
-        <article class="p-item">
-          <figure class="p-full"><img src="img/li-guest.webp" alt="The guest job seeker experience" loading="lazy"></figure>
-          <div class="p-it"><p class="p-co">LinkedIn</p><h4>The guest job seeker experience</h4><p class="p-role">Design strategy · Execution</p><p>For many people the signed-out experience is their first look at LinkedIn. I led design across several pillar teams, drove the strategy and roadmap, and took the work from ideation to launch.</p></div>
-        </article>
-        <article class="p-item">
-          <figure class="p-full"><img src="img/moov.webp" alt="Building the next-generation fitness coach" loading="lazy"></figure>
-          <div class="p-it"><p class="p-co">Moov</p><h4>Building the next-generation fitness coach</h4><p class="p-role">Founding team · 0→1</p><p class="p-tag">Red Dot Award 2016</p><p class="p-out">$1M+ in crowdfunding in one week, 3 wearables in Apple stores across 20 countries, 3 apps at the top of the App Store fitness chart.</p><p>Moov wearables read movement and heart rate and coach people through workouts in real time. On the founding team I worked across California and Shenzhen, from instructor videos to UI and hardware design, and scaled the design team to 7.</p></div>
-        </article>
+      <p class="p-note">Before 18Birdies: news, social, and a fitness wearable built from zero. Click a page to open it full size.</p>
+      <div class="p-pages">
+        <figure class="p-page"><a href="img/pages/newsbreak.webp" target="_blank" rel="noopener" aria-label="Open NewsBreak · AI-driven local communities full size"><img src="img/pages/newsbreak.webp" alt="NewsBreak · AI-driven local communities" width="2560" height="1440" loading="lazy" decoding="async"></a><figcaption>NewsBreak · AI-driven local communities<span>Open full size ↗</span></figcaption></figure>
+        <figure class="p-page"><a href="img/pages/foundation.webp" target="_blank" rel="noopener" aria-label="Open NewsBreak · Design Foundation full size"><img src="img/pages/foundation.webp" alt="NewsBreak · Design Foundation" width="2560" height="1440" loading="lazy" decoding="async"></a><figcaption>NewsBreak · Design Foundation<span>Open full size ↗</span></figcaption></figure>
+        <figure class="p-page"><a href="img/pages/publisher.webp" target="_blank" rel="noopener" aria-label="Open NewsBreak · AI-assisted publisher platform full size"><img src="img/pages/publisher.webp" alt="NewsBreak · AI-assisted publisher platform" width="2560" height="1440" loading="lazy" decoding="async"></a><figcaption>NewsBreak · AI-assisted publisher platform<span>Open full size ↗</span></figcaption></figure>
+        <figure class="p-page"><a href="img/pages/li-system.webp" target="_blank" rel="noopener" aria-label="Open LinkedIn · New design system full size"><img src="img/pages/li-system.webp" alt="LinkedIn · New design system" width="2560" height="1440" loading="lazy" decoding="async"></a><figcaption>LinkedIn · New design system<span>Open full size ↗</span></figcaption></figure>
+        <figure class="p-page"><a href="img/pages/li-guest.webp" target="_blank" rel="noopener" aria-label="Open LinkedIn · Guest job seeker experience full size"><img src="img/pages/li-guest.webp" alt="LinkedIn · Guest job seeker experience" width="2560" height="1440" loading="lazy" decoding="async"></a><figcaption>LinkedIn · Guest job seeker experience<span>Open full size ↗</span></figcaption></figure>
+        <figure class="p-page"><a href="img/pages/li-notify.webp" target="_blank" rel="noopener" aria-label="Open LinkedIn · Notification platform full size"><img src="img/pages/li-notify.webp" alt="LinkedIn · Notification platform" width="2560" height="1440" loading="lazy" decoding="async"></a><figcaption>LinkedIn · Notification platform<span>Open full size ↗</span></figcaption></figure>
+        <figure class="p-page"><a href="img/pages/moov.webp" target="_blank" rel="noopener" aria-label="Open Moov · Next-gen fitness coach full size"><img src="img/pages/moov.webp" alt="Moov · Next-gen fitness coach" width="2560" height="1440" loading="lazy" decoding="async"></a><figcaption>Moov · Next-gen fitness coach<span>Open full size ↗</span></figcaption></figure>
       </div>
     </div>
 
@@ -369,59 +357,13 @@ body[data-mode=fade] .sheet-in{padding-top:6vh}
   
     </div>
 
-    <div class="pane" data-pane="food" data-title="Food" data-lbl="05 · the cookies" hidden>
-      <p class="p-note">Sample recipe. Swap in your own.</p>
-      <div class="recipe">
-    <h3>Chocolate chip cookies</h3>
-    <p class="meta">About 20 cookies · 30 min, plus 30 min chilling</p>
-    <h4>Ingredients</h4>
-    <ul>
-      <li><span>Unsalted butter, soft</span><b>115 g</b></li>
-      <li><span>Brown sugar</span><b>100 g</b></li>
-      <li><span>Caster sugar</span><b>50 g</b></li>
-      <li><span>Egg</span><b>1</b></li>
-      <li><span>Vanilla extract</span><b>1 tsp</b></li>
-      <li><span>Plain flour</span><b>180 g</b></li>
-      <li><span>Baking soda</span><b>½ tsp</b></li>
-      <li><span>Salt</span><b>½ tsp</b></li>
-      <li><span>Dark chocolate, chopped</span><b>150 g</b></li>
-    </ul>
-    <h4>Method</h4>
-    <ol>
-      <li>Beat the butter and both sugars for 2 minutes, until pale.</li>
-      <li>Beat in the egg and vanilla.</li>
-      <li>Fold in the flour, baking soda and salt, then the chocolate.</li>
-      <li>Chill the dough for 30 minutes.</li>
-      <li>Bake at 175 °C for 10–12 minutes, until the edges are golden.</li>
-      <li>Leave on the tray for 5 minutes; they firm up as they cool.</li>
-    </ol>
-  </div>
-
-    </div>
-
-    <div class="pane" data-pane="about" data-title="About" data-lbl="07 · the laptop" hidden>
-      <p class="p-lede">I'm Xiaoming Zhang, a hands-on Head of Design. Fifteen years across 18Birdies, NewsBreak, LinkedIn, Moov and more, building products, teams and design systems, and still building with my own hands.</p>
-      <div class="p-grid"><div><b>15+ yrs</b><span>Designing products, 7 of them leading teams</span></div><div><b>100%</b><span>Of 18Birdies designers hand off Figma plus a working prototype</span></div><div><b>90%</b><span>Of 18Birdies design work user-tested with prototypes</span></div><div><b>20</b><span>Countries where Moov's wearables sold in Apple stores</span></div></div>
-      <p class="p-lbl">Career</p>
-      <ul class="p-career">
-        <li><b>18Birdies</b><span class="r">Design leadership · now</span><p>The golf app across product, research and brand, with designers in the US and Shanghai.</p></li>
-        <li><b>NewsBreak</b><span class="r">Design strategist · Leadership</span><p>Led the Flagship, Growth and Creator Platform teams; shipped the Design Foundation and the AI publisher platform.</p></li>
-        <li><b>LinkedIn</b><span class="r">Design across pillar teams</span><p>Guest experience, the notification platform, and the new design system's warmer look.</p></li>
-        <li><b>Moov</b><span class="r">Founding team</span><p>3 wearables and 3 apps from California and Shenzhen; scaled design to 7.</p></li>
-        <li><b>Earlier</b><span class="r">Craft years</span><p>Sanity &amp; Self, realtor.com, Clipular, Microsoft and Xiaomi.</p></li>
-      </ul>
+    <div class="pane" data-pane="about" data-title="About" data-lbl="06 · the laptop" hidden>
+      <p class="p-lede">Fifteen years of design, at companies big and small. Seven of them leading people, all of them hands-on. I like the early part best: finding what people actually need, and building it. Lately, with AI.</p>
       <p class="p-lbl">How I lead</p>
       <div class="p-three">
         <div><h4>Change the workflow, not just the tool</h4><p>An AI tool speeds up each role but leaves the handoffs untouched. The gains come from redesigning how work moves between design, product and engineering.</p></div>
         <div><h4>Build the foundation before the speed</h4><p>AI output ignores a design system it can't read. The library and the design language in code came before asking anyone to go faster.</p></div>
         <div><h4>Lead from the work</h4><p>I prototype, write the rules and do the research myself. It's how I know what I'm asking of the team.</p></div>
-      </div>
-      <p class="p-lbl">A principle I wrote at LinkedIn</p>
-      <div class="p-trap"><div><b>T</b><span>Timely</span></div><div><b>R</b><span>Relevant</span></div><div><b>A</b><span>Actionable</span></div><div><b>P</b><span>Purposeful</span></div></div>
-      <p class="p-lbl">What I learned</p>
-      <div class="p-three">
-        <div><h4>What I'd do differently</h4><p>Measure first. None of our handoff costs were tracked before the change, so the pilot spent its first week building a baseline.</p></div>
-        <div><h4>What surprised me</h4><p>The hardest part wasn't the tools. It was trust: engineering needed to see every gate stay in their hands.</p></div>
       </div>
       <p class="p-lbl">Kind words</p>
       <div class="p-quotes">
@@ -429,10 +371,6 @@ body[data-mode=fade] .sheet-in{padding-top:6vh}
         <figure><blockquote>“Your willingness to mentor, your hands-on and meticulous approach, and your knack for tackling creative challenges holistically are truly inspiring.”</blockquote><figcaption>A product leader I worked with</figcaption></figure>
         <figure><blockquote>“Her ability to translate our vision into design, with real empathy for users, shaped our brand's identity and user loyalty.”</blockquote><figcaption>A founder I worked with</figcaption></figure>
       </div>
-      <div class="p-awards"><span>iF Design Award 2022 · NewsBreak</span><span>Red Dot Award 2016 · Moov</span></div>
-      <p class="p-lbl">Contact</p>
-      <p class="p-quote" style="margin-bottom:14px">Open to Head of Design roles. Tell me about the team, the product and the problem worth solving.</p>
-      <div class="p-mail"><a href="mailto:ming@xiaomingstudio.com">ming@xiaomingstudio.com</a><button type="button" id="copyMail">Copy email</button></div>
     </div>
 
     <footer class="p-foot"><button type="button" id="sheetBack">← Back to the room</button><span>© 2026 Xiaoming Zhang</span></footer>
@@ -848,7 +786,6 @@ const HOT = [
   { key: 'architecture', q: [[1395,375],[1672,375],[1672,500],[1395,500]], tip: 'Architecture · coming soon' },
   { key: 'about', q: SCR_LAP, tip: 'About me →' },
   { key: 'artwork', q: PHONE, tip: 'Artwork · coming soon' },
-  { key: 'food', q: [[255,664],[432,664],[442,766],[244,766]], tip: 'Food · recipes →' },
   { key: 'music', q: [[772,355],[1048,355],[1048,560],[772,560]], layer: 'me', tip: 'Music · play / pause' }
 ];
 // spines along the book row, bottoms following the desk's slight slope
@@ -860,7 +797,6 @@ const ACT = {
   architecture: () => openSheet('architecture'),
   artwork: () => openSheet('artwork'),
   library: i => { if (i !== undefined) showBook(i); openSheet('library'); },
-  food: () => openSheet('food'),
   music: () => toggle(),
   about: () => openSheet('about')
 };
@@ -881,10 +817,9 @@ const SECTIONS = panes.map(p => p.dataset.pane);
 const FOCUS = {
   design: SCR_MON, about: SCR_LAP, artwork: PHONE,
   architecture: [[1395,375],[1672,375],[1672,500],[1395,500]],
-  food: [[255,664],[432,664],[442,766],[244,766]],
   library: [[SPINE_X[0], SPINE_TOP], [SPINE_X[8], SPINE_TOP], [SPINE_X[8], SPINE_BOT], [SPINE_X[0], SPINE_BOT]]
 };
-const ZOOM = { design: 1.55, about: 2.2, artwork: 2.6, architecture: 2.1, food: 2.2, library: 2.2 };
+const ZOOM = { design: 1.55, about: 2.2, artwork: 2.6, architecture: 2.1, library: 2.2 };
 let openKey = null, camGoal = 0, camK = 0, camKey = 'design', pushed = false, opener = null, outTimer = 0;
 const mode = 'screen';
 document.body.dataset.mode = mode;
@@ -935,7 +870,7 @@ addEventListener('keydown', e => {
   else if (lbImg && openKey === 'artwork' && e.key === 'ArrowLeft') showPhoto(photoIx - 1);
   else if (lbImg && openKey === 'artwork' && e.key === 'ArrowRight') showPhoto(photoIx + 1);
 });
-document.getElementById('copyMail').addEventListener('click', async e => {
+document.getElementById('copyMail')?.addEventListener('click', async e => {
   try { await navigator.clipboard.writeText('ming@xiaomingstudio.com'); e.target.textContent = 'Copied'; } catch { e.target.textContent = 'ming@xiaomingstudio.com'; }
   setTimeout(() => e.target.textContent = 'Copy email', 2200);
 });
@@ -955,7 +890,7 @@ function cover(Q, im, fx, fy, alpha){
 const lit = new Map();
 function litOf(q){ return lit.get(q) || 0; }
 function drawScreens(t, dt){
-  ['design', 'about', 'architecture', 'artwork', 'library', 'food', 'music'].forEach(k => {
+  ['design', 'about', 'architecture', 'artwork', 'library', 'music'].forEach(k => {
     const goal = (hot && hot.key === k) || navKey === k ? 1 : 0, v = litOf(k);
     lit.set(k, v + (goal - v) * Math.min(1, dt * 7));
   });
@@ -1021,7 +956,6 @@ function drawGlow(){
   // warm pools of light for the things that aren't screens
   const av = litOf('architecture'); if (av > .01){ glow(1532, 440, 190, 'rgba(255,214,160,A)', .42 * av); glow(1532, 500, 160, 'rgba(255,214,160,A)', .2 * av); }
   const lv = litOf('library'); if (lv > .01){ glow(1602, 600, 170, 'rgba(255,205,140,A)', .38 * lv); }
-  const fv = litOf('food'); if (fv > .01){ glow(342, 712, 140, 'rgba(255,205,140,A)', .36 * fv); }
   g.restore();
 }
 // books: each spine is painted once, at 4x, with cloth or paper grain, a rounded-spine light,
